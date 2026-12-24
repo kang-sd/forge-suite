@@ -14,28 +14,38 @@
 </head>
 <body>
   <h1>Canva SD Lite 개인정보처리방침</h1>
-  <p class="updated">최종 수정일: 2026-12-23 · 제공: Kang Seoungdo</p>
+  <p class="updated">최종 수정일: 2026-12-25 · 제공: Kang Seoungdo</p>
 
-  <p>본 확장 프로그램 <strong>Canva SD Lite</strong>(이하 "본 확장")는 Canva(canva.com) 디자인 작업을 돕는 라이트 버전 도구입니다. 본 확장은 사용자의 개인정보를 <strong>외부 서버로 수집·전송·저장하지 않습니다.</strong></p>
+  <p>본 확장 프로그램 <strong>Canva SD Lite</strong>(이하 "본 확장")는 Canva(canva.com) 디자인 작업을 돕는 라이트 버전 도구입니다. 본 확장은 사용자의 개인정보를 <strong>개발자의 서버로 수집·전송·저장하지 않습니다.</strong> 외부 서비스와의 통신은 아래 2항에 적은 경우로 한정됩니다.</p>
 
   <h2>1. 수집하는 정보</h2>
-  <p>본 확장은 개발자에게 어떠한 개인정보도 전송하지 않으며, 개발자 소유의 서버를 운영하지 않습니다. 다음 정보는 <strong>오직 사용자 브라우저 내부에서만</strong> 처리됩니다.</p>
+  <p>본 확장은 개발자에게 어떠한 개인정보도 전송하지 않으며, 개발자 소유의 서버를 운영하지 않습니다. 다음 정보는 사용자 브라우저에 저장되거나 그 안에서 처리됩니다.</p>
   <ul>
-    <li><strong>Gemini API 키</strong>: AI 기획안 생성 및 AI 채팅 기능을 위해 사용자가 직접 입력하며, 브라우저 로컬 저장소(<code>chrome.storage.local</code>)에만 저장됩니다. 개발자는 이 값을 열람할 수 없습니다.</li>
+    <li><strong>Gemini API 키</strong>: AI 기획안 생성 및 AI 채팅 기능을 위해 사용자가 직접 입력하며, 브라우저 로컬 저장소(<code>chrome.storage.local</code>)에만 저장됩니다. Gemini API를 호출할 때 인증을 위해 Google에만 전송되며, 개발자는 이 값을 열람할 수 없습니다.</li>
+    <li><strong>작업 기록</strong>: 기획안 히스토리, 브랜드 설정, 수집한 이미지 목록은 브라우저 로컬 저장소에만 저장됩니다.</li>
     <li><strong>테마/설정 값</strong>: 사용자 환경설정도 브라우저 로컬 저장소에만 저장됩니다.</li>
-    <li><strong>Canva 페이지 내용</strong>: 템플릿 검색 및 에셋 수집 기능은 현재 열려 있는 Canva 탭의 화면 요소를 읽어 사용자 화면에 표시할 뿐, 외부로 전송하지 않습니다.</li>
+    <li><strong>Canva 페이지 내용</strong>: 템플릿 검색 및 에셋 수집 기능은 현재 열려 있는 Canva 탭의 화면 요소를 읽어 사용자 화면에 표시합니다.</li>
+    <li><strong>다른 웹페이지의 사진</strong>: 사용자가 "웹페이지 사진 추출" 기능을 실행하면, 열려 있는 다른 웹페이지 탭에서 이미지 주소를 읽어 목록으로 표시합니다. 방문 기록은 수집하지 않습니다.</li>
   </ul>
 
   <h2>2. 외부로 전송되는 데이터</h2>
-  <p>AI 기획안 생성 및 AI 채팅 기능을 <strong>사용자가 직접 실행할 때에 한해</strong>, 입력한 프롬프트가 사용자 본인의 Gemini API 키를 통해 <strong>Google Gemini API</strong>로 전송됩니다. 이는 사용자가 선택한 경우에만 발생하며, 개발자를 거치지 않고 사용자와 Google 사이에서만 이루어집니다. 해당 데이터 처리는 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a>을 따릅니다.</p>
+  <p>개발자가 운영하는 서버로 전송되는 데이터는 없습니다. 다음 외부 서비스와 직접 통신합니다.</p>
+  <ul>
+    <li><strong>Google Gemini</strong>: 사용자가 AI 기능을 실행하면 입력한 프롬프트와 첨부 자료가 로그인된 Gemini 웹 탭 또는 사용자 본인의 Gemini API 키를 통해 Google로 전송됩니다. 해당 데이터 처리는 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a>을 따릅니다.</li>
+    <li><strong>Canva</strong>: 사용자가 검색·주입 기능을 실행하면 검색어와 텍스트가 사용자의 Canva 탭에 입력됩니다.</li>
+    <li><strong>이미지 원본 서버</strong>: 사용자가 이미지 복사·저장을 실행하면 선택한 이미지를 원래 주소에서 직접 내려받습니다.</li>
+    <li><strong>화면 호환 설정 파일 (kang-sd.github.io)</strong>: Gemini 화면 변경에 대응하기 위한 설정 파일(JSON)을 주기적으로 내려받습니다. 실행 코드는 포함하지 않으며, 사용자의 입력 내용을 보내지 않습니다.</li>
+  </ul>
 
   <h2>3. 권한 사용 목적</h2>
   <ul>
-    <li><code>storage</code>: API 키·설정을 로컬에 저장</li>
-    <li><code>scripting</code>, <code>activeTab</code>, <code>tabs</code>: Canva 페이지에서 템플릿 검색 및 주입 실행</li>
-    <li><code>downloads</code>: 추출한 이미지 저장</li>
-    <li><code>clipboardWrite</code>: 텍스트 및 프롬프트 복사</li>
-    <li>호스트 권한 <code>canva.com</code>: Canva 페이지에서만 동작</li>
+    <li><code>sidePanel</code>: 작업 화면 옆에 도구 패널 표시</li>
+    <li><code>storage</code>: API 키·설정·작업 기록을 로컬에 저장</li>
+    <li><code>tabs</code>: 열려 있는 Canva·Gemini 탭과 사진을 가져올 웹페이지 탭 찾기</li>
+    <li><code>scripting</code>, <code>activeTab</code>: Canva 페이지의 검색·주입·에셋 추출, 웹페이지 사진 추출, Gemini 탭 연동 실행</li>
+    <li><code>downloads</code>: 이미지와 ZIP 파일 저장</li>
+    <li><code>clipboardWrite</code>: 텍스트·프롬프트·이미지·QR 코드 복사</li>
+    <li>호스트 권한(모든 사이트): 사용자가 연 임의의 웹페이지에서 사진을 추출하고, 여러 서버에 있는 원본 이미지를 저장하기 위해 필요합니다. 사용자가 해당 기능을 실행했을 때만 사용합니다.</li>
   </ul>
 
   <h2>4. 데이터 공유·판매</h2>

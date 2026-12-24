@@ -19,27 +19,33 @@
 <body>
   <div class="container">
     <h1>🚀 NoteForge(노트포지) 개인정보처리방침</h1>
-    <p class="updated">최종 수정일: 2026-09-22 · 제공: Kang Seoungdo (NoteForge)</p>
+    <p class="updated">최종 수정일: 2026-12-25 · 제공: Kang Seoungdo (NoteForge)</p>
 
     <div class="notice-box">
       <strong>무수집(Zero-Collection) 원칙:</strong> 본 확장 프로그램 <strong>NoteForge(노트포지)</strong>는 사용자의 어떠한 개인정보, Google 계정 인증 정보, 노트북 지식 데이터, 생성 문서 내용을 <strong>개발자의 외부 서버로 수집·전송·저장·판매하지 않습니다.</strong>
     </div>
 
-    <p>본 확장은 연구자, 공직자, 직장인, 학생을 위한 AI 지식 분석 보조 및 공문서(HWPX/Word) 창작 워크플로우 생산성 도구입니다. 본 확장이 수행하는 모든 동작은 <strong>사용자의 크롬 브라우저 내부에서만 100% 로컬로 실행</strong>됩니다.</p>
+    <p>본 확장은 연구자, 공직자, 직장인, 학생을 위한 AI 지식 분석 보조 및 공문서(HWPX/Word) 창작 워크플로우 생산성 도구입니다. 본 확장은 개발자 서버 없이 <strong>사용자의 크롬 브라우저에서 실행</strong>되며, 외부와의 통신은 아래 2항에 적은 서비스로 한정됩니다.</p>
 
     <h2>1. 수집 및 처리하는 정보 (브라우저 로컬 한정)</h2>
     <p>본 확장은 별도의 회원가입이나 중앙 백엔드 서버를 전혀 두지 않으며, 아래 정보는 사용자의 브라우저 로컬 저장소(<code>chrome.storage.local</code>)에만 일시적/영구적으로 격리 저장됩니다.</p>
     <ul>
-      <li><strong>사용자 환경설정</strong>: 다크모드 여부, 최근 선택한 보고서 서식 및 양식 옵션, 스크래치패드 메모.</li>
-      <li><strong>Gemini API 키 (선택사항)</strong>: 사용자가 고속 AI 주제 추천 기능을 위해 본인의 API 키를 입력한 경우에 한하여 로컬 브라우저에 안전하게 암호화 보관되며 외부로 노출되지 않습니다.</li>
-      <li><strong>변환 대상 문서 텍스트</strong>: HWPX 또는 Word(.docx) 변환을 위해 사용자가 입력하거나 불러온 텍스트는 브라우저 내부 자바스크립트 엔진(JSZip 등)에서만 처리되며 변환 완료 즉시 메모리에서 해제됩니다.</li>
+      <li><strong>사용자 환경설정</strong>: 다크모드 여부, 최근 선택한 보고서 서식 및 양식 옵션, 스크래치패드 메모, 최근 노트북 목록과 폴더 분류.</li>
+      <li><strong>소스 추가 대기 자료</strong>: 사용자가 NotebookLM에 추가하려고 선택한 링크·텍스트·스크린샷은 전송을 위해 로컬 저장소에 보관될 수 있습니다.</li>
+      <li><strong>디버그 로그</strong>: 오류 확인용 동작 기록은 로컬 저장소에만 남으며 개발자에게 자동 전송되지 않습니다.</li>
+      <li><strong>Gemini API 키 (선택사항)</strong>: 사용자가 본인의 API 키를 입력한 경우에 한하여 로컬 저장소에 저장됩니다. 별도의 암호화는 적용하지 않으며, Gemini API를 호출할 때 인증을 위해 Google에만 전송됩니다. 개발자는 이 값을 열람할 수 없습니다.</li>
+      <li><strong>변환 대상 문서 텍스트</strong>: HWPX 또는 Word(.docx) 변환을 위해 사용자가 입력하거나 불러온 텍스트는 브라우저 내부 자바스크립트 엔진(JSZip 등)에서 처리되며 개발자 서버로 전송되지 않습니다.</li>
     </ul>
 
     <h2>2. 외부 서비스 연동 및 통신 방식</h2>
-    <p>본 확장은 사용자의 명시적인 조작에 한해서만 공인된 플랫폼과 브라우저 내부 세션으로 안전하게 통신합니다:</p>
+    <p>본 확장은 아래 서비스와 HTTPS로 통신합니다. 개발자가 운영하는 중계 서버는 없습니다:</p>
     <ul>
-      <li><strong>Google NotebookLM (notebook.google.com / notebooklm.google.com)</strong>: 사용자가 로그인한 브라우저의 활성 탭 세션을 활용하여 사이드패널에서 노트북 목록 조회, 12대 스튜디오 맞춤 설정 주입, 질의응답을 대리 수행합니다. 모든 통신은 구글 공식 보안 채널을 통하며 외부 중계 서버를 거치지 않습니다.</li>
-      <li><strong>Google AI Studio / Gemini API (선택 시)</strong>: 사용자가 AI 추천 버튼을 클릭했을 때 사용자가 직접 등록한 API 키를 통해 구글 API 엔드포인트와 암호화(HTTPS) 직접 통신합니다.</li>
+      <li><strong>Google NotebookLM (notebook.google.com / notebooklm.google.com)</strong>: 사용자가 로그인한 브라우저의 활성 탭 세션을 활용하여 사이드패널에서 노트북 목록 조회, 12대 스튜디오 맞춤 설정 주입, 소스 추가, 질의응답을 대리 수행합니다. 사용자가 추가한 링크·선택 텍스트·스크린샷·파일은 사용자 본인의 NotebookLM 노트북으로 전송됩니다.</li>
+      <li><strong>Google Gemini (선택 시)</strong>: 사용자가 AI 추천 기능을 실행했을 때, 사용자가 등록한 API 키 또는 로그인된 Gemini 웹 탭을 통해 요청 내용을 Google에 전송합니다. 해당 처리는 Google 개인정보처리방침을 따릅니다.</li>
+      <li><strong>YouTube</strong>: 사용자가 자막 추출을 실행했을 때 해당 영상의 자막을 조회합니다.</li>
+      <li><strong>Jina Reader (r.jina.ai)</strong>: 사용자가 크롬 웹스토어 주소를 소스로 추가할 때에 한해, NotebookLM이 내용을 읽을 수 있도록 해당 주소를 r.jina.ai 경유 주소로 바꾸어 전달합니다. 이때 그 페이지 주소가 Jina AI에 전달되며, 설정의 "크롤링 차단 사이트 우회"를 끄면 사용하지 않습니다.</li>
+      <li><strong>이미지 원본 사이트</strong>: 사용자가 이미지 저장·변환을 실행했을 때 선택한 이미지를 원래 주소에서 직접 내려받습니다.</li>
+      <li><strong>화면 호환 설정 파일 (kang-sd.github.io)</strong>: Gemini 화면 변경에 대응하기 위한 설정 파일(JSON)을 주기적으로 내려받습니다. 실행 코드는 포함하지 않으며, 사용자의 문서나 입력 내용을 보내지 않습니다.</li>
     </ul>
 
     <h2>3. 크롬 확장 권한 사용 목적 (Permission Justification)</h2>
@@ -47,10 +53,12 @@
     <ul>
       <li><code>sidePanel</code>: 문서 작업이나 웹 서핑 중에도 작업 흐름을 끊지 않고 상시 지식 검색 및 문서 작성을 수행할 수 있도록 크롬 네이티브 사이드패널 인터페이스 제공.</li>
       <li><code>storage</code>, <code>unlimitedStorage</code>: 대용량 공문서 템플릿(18종) 캐싱, 로컬 메모, 사용자 서식 환경설정의 안전한 브라우저 내부 저장.</li>
-      <li><code>activeTab</code>, <code>tabs</code>: 현재 열려있는 NotebookLM 탭을 정확히 감지하여 1초 헬스체크 및 동기화 지원.</li>
-      <li><code>downloads</code>: 생성 완료된 대한민국 정부·공공기관 표준 HWPX(한글) 및 Word(.docx) 문서를 사용자 PC의 다운로드 폴더에 안전하게 파일로 저장.</li>
+      <li><code>activeTab</code>, <code>tabs</code>: 열려 있는 NotebookLM·Gemini 탭 감지와 연결 확인, 사용자가 선택한 탭의 주소를 소스로 추가, 사용자가 실행한 현재 화면 영역 캡처.</li>
+      <li><code>scripting</code>: 사용자가 요청한 노트북 조회·소스 추가·질의응답을 NotebookLM 탭에서 실행하고, 현재 페이지의 내용 추출 및 Gemini 탭 연동을 수행.</li>
+      <li><code>contextMenus</code>: 우클릭 메뉴에서 현재 페이지·링크 또는 선택한 텍스트를 NotebookLM 소스로 추가.</li>
+      <li><code>downloads</code>: 생성 완료된 대한민국 정부·공공기관 표준 HWPX(한글) 및 Word(.docx) 문서, NotebookLM 오디오 등 사용자가 저장을 요청한 파일을 PC에 저장.</li>
       <li><code>clipboardWrite</code>: 정제된 AI 프롬프트 및 핵심 요약 텍스트를 원클릭으로 클립보드에 복사.</li>
-      <li><code>declarativeNetRequest</code>: NotebookLM 내부 RPC 통신 시 보안 토큰(FdrFJe 등)의 무소음 재동기화를 지원하여 세션 끊김 방지.</li>
+      <li><strong>모든 사이트 접근(호스트 권한)</strong>: 사용자가 보고 있는 임의의 웹페이지에서 Ctrl+드래그 링크 선택, 링크 선택기, 화면 영역 캡처, 이미지 저장을 제공하기 위해 필요합니다. 방문 기록을 수집하지 않으며, 사용자가 해당 기능을 실행했을 때만 선택한 내용을 처리합니다.</li>
     </ul>
 
     <h2>4. 제3자 제공 및 데이터 판매 금지</h2>
