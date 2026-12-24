@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forge Suite — 크롬 확장프로그램 공식 안내</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      margin-bottom: 28px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .notice {
+      background: var(--accent-soft);
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 28px;
+      font-size: 14px;
+      color: #312e81;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 17px;
+    }
+    .card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .card a:hover {
+      text-decoration: underline;
+    }
+    section.info {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-size: 14px;
+    }
+    section.info h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+    footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Forge Suite — 크롬 확장프로그램 공식 안내</h1>
+      <p class="subtitle">독립 개발 크롬 확장프로그램 6종의 개인정보처리방침 및 원격 화면 셀렉터 설정을 제공합니다.</p>
+    </header>
+
+    <div class="notice">
+      <strong>서비스 이용 안내:</strong> 오픈 기념으로 현재 모든 기능을 무료로 제공하고 있습니다. 추후 서비스 고도화에 따라 일부 고급 기능은 사전 안내 후 유료로 전환될 수 있으며, 자동 결제는 발생하지 않습니다.
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <h2>Canva SD Lite (SlideGen)</h2>
+        <p>발표 슬라이드 기획 및 템플릿 작업 자동화</p>
+        <a href="privacy/canva-lite.html">개인정보처리방침 보기 →</a>
+      </article>
+      <article class="card">
+        <h2>Miricanvas SD (AssetForge)</h2>
+        <p>홍보 에셋·카드뉴스·템플릿 작업 자동화</p>
+        <a href="privacy/miricanvas-sd.html">개인정보처리방침 보기 →</a>
+      </article>
+      <article class="card">
+        <h2>NoteForge</h2>
+        <p>AI 지식 분석 및 HWPX/Word 공문서 스튜디오</p>
+        <a href="privacy/noteforge.html">개인정보처리방침 보기 →</a>
+      </article>
+      <article class="card">
+        <h2>StoryForge</h2>
+        <p>스토리 기획 및 멀티미디어 제작 파이프라인</p>
+        <a href="privacy/storyforge.html">개인정보처리방침 보기 →</a>
+      </article>
+      <article class="card">
+        <h2>BookForge</h2>
+        <p>자료 수집·집필·EPUB/PDF/3D 플립북 전자책 스튜디오</p>
+        <a href="privacy/bookforge.html">개인정보처리방침 보기 →</a>
+      </article>
+      <article class="card">
+        <h2>PageForge</h2>
+        <p>상세페이지 및 멀티채널 홍보 콘텐츠 빌더</p>
+        <a href="privacy/pageforge.html">개인정보처리방침 보기 →</a>
+      </article>
+    </div>
+
+    <section class="info">
+      <h2>원격 화면 셀렉터 설정 (MV3 준수 · 비실행 데이터)</h2>
+      <p>확장 프로그램의 기능 코드는 Chrome 웹스토어를 통해서만 업데이트됩니다. 아래 정적 JSON 파일은 Google Gemini 등 외부 웹 화면의 CSS 선택자 변경 시 신속한 호환성 복구를 위한 순수 데이터 목록입니다.</p>
+      <p><a href="config/sd-selectors.json"><code>config/sd-selectors.json</code> 열기 →</a></p>
+    </section>
+
+    <footer>
+      문의: <strong>seoungdo@gmail.com</strong> · 제공: Kang Seoungdo
+    </footer>
+  </main>
+</body>
+</html>

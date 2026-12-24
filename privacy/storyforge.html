@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StoryForge 개인정보처리방침</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.7; color: #1e1e24; background: #fafafa; }
+  .container { background: #ffffff; padding: 32px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+  h1 { font-size: 24px; border-bottom: 2px solid #6366f1; padding-bottom: 12px; color: #1e1b4b; }
+  h2 { font-size: 16px; margin-top: 28px; color: #4338ca; border-left: 4px solid #6366f1; padding-left: 8px; }
+  code { background: #eef2ff; color: #4338ca; padding: 2px 6px; border-radius: 4px; font-size: 13px; font-weight: 600; }
+  ul { padding-left: 20px; margin: 8px 0; }
+  li { margin-bottom: 6px; }
+  .updated { color: #64748b; font-size: 13px; margin-bottom: 20px; }
+  .notice-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 12px 16px; color: #166534; font-size: 13px; margin: 16px 0; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>StoryForge 개인정보처리방침</h1>
+    <p class="updated">최종 수정일: 2026-09-15 · 제공: Kang Seoungdo (StoryForge)</p>
+
+    <div class="notice-box">
+      <strong>개인정보 보호 원칙:</strong> 본 확장 프로그램 <strong>StoryForge</strong>(이하 "본 확장")는 사용자의 어떠한 개인정보나 기획 데이터를 <strong>개발자 외부 서버로 수집·전송·저장·판매하지 않습니다.</strong>
+    </div>
+
+    <p>본 확장은 영상 제작 크리에이터 및 교육 종사자를 위한 AI 스토리보드 기획, 이미지 및 영상 생성 자동화 워크플로우 보조 도구입니다. 본 확장이 처리하는 모든 데이터는 <strong>사용자의 브라우저 내부에서만 로컬로 실행</strong>됩니다.</p>
+
+    <h2>1. 수집 및 처리하는 정보 (로컬 한정)</h2>
+    <p>본 확장은 별도의 회원가입이나 백엔드 데이터 수집 서버를 운영하지 않으며, 아래 정보는 오직 사용자 본인의 크롬 브라우저 로컬 저장소(<code>chrome.storage.local</code>)에만 저장됩니다.</p>
+    <ul>
+      <li><strong>Gemini API 키 (선택사항)</strong>: 사용자가 AI 기획 기능을 API로 직접 이용하기 위해 입력한 API 키는 로컬 저장소에 암호화/격리되어 보관되며 개발자는 이를 열람할 수 없습니다.</li>
+      <li><strong>작업 기획안 및 히스토리</strong>: 씬별 프롬프트, 등장인물 설정, 최근 작업 복원 목록은 사용자의 편의를 위해 브라우저 로컬 스토리지에만 저장됩니다.</li>
+      <li><strong>문서 첨부 파일 (PDF / TXT / MD)</strong>: 사용자가 프롬프트 빌드를 위해 드롭한 문서는 브라우저 내부 메모리에서만 텍스트가 추출되거나 원본 첨부로 처리되며, 개발자 서버로 전송되지 않습니다.</li>
+    </ul>
+
+    <h2>2. 외부 서비스와의 직접 통신</h2>
+    <p>본 확장은 사용자가 명시적으로 <strong>AI 생성 버튼을 클릭했을 때에 한해</strong> 사용자 본인의 권한으로 제3자 AI 플랫폼과 직접 통신합니다:</p>
+    <ul>
+      <li><strong>Google Gemini (gemini.google.com / Google AI Studio)</strong>: 사용자의 요청에 따라 지시문 및 첨부 문서를 전달하여 스토리/프롬프트를 생성합니다. 해당 데이터 처리는 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a>을 따릅니다.</li>
+      <li><strong>Google Flow (flow.google.com / labs.google/fx)</strong>: 사용자가 승인한 이미지 생성 프롬프트를 전달하여 고품질 씬 이미지를 생성합니다.</li>
+      <li><strong>Grok (grok.com/imagine)</strong>: 사용자가 승인한 비디오 프롬프트를 전달하여 씬 비디오를 생성합니다.</li>
+    </ul>
+
+    <h2>3. 크롬 확장 권한 사용 목적 (Permission Justification)</h2>
+    <ul>
+      <li><code>sidePanel</code>: 창 전환 중에도 끊김 없이 영상 제작 워크플로우를 진행할 수 있도록 브라우저 사이드패널 UI 제공</li>
+      <li><code>storage</code>: 사용자 환경설정, 히스토리, API 키를 로컬 브라우저에 안전하게 저장</li>
+      <li><code>activeTab</code>, <code>tabs</code>: 작업 대상인 Google Flow 및 Grok 탭을 감지하고 상태를 동기화</li>
+      <li><code>downloads</code>: 생성 완료된 씬 이미지 및 영상을 프로젝트 폴더(StoryForge/)에 안전하게 자동 저장</li>
+      <li><code>clipboardWrite</code>: 완성된 마스터 프롬프트 원클릭 복사 기능 제공</li>
+      <li><code>scripting</code>, <code>debugger</code>: 복잡한 단일 페이지 앱(SPA)인 Google Flow 및 Grok 환경에서 캔버스 상호작용 및 프롬프트 주입 자동화를 위해 브라우저 표준 디버깅 프로토콜 이벤트(Input.dispatchMouseEvent 등)를 로컬에서만 사용</li>
+    </ul>
+
+    <h2>4. 제3자 제공 및 데이터 판매 금지</h2>
+    <p>본 확장은 어떠한 상황에서도 사용자의 활동 데이터, 생성물, 개인 식별 정보를 수집하지 않으며, 광고 네트워크, 데이터 브로커 등 제3자에게 판매하거나 제공하지 않습니다.</p>
+
+    <h2>5. 문의처</h2>
+    <p>본 개인정보처리방침에 대한 질문이나 건의사항은 아래 이메일로 연락해 주시기 바랍니다.</p>
+    <p><strong>이메일: seoungdo@gmail.com</strong></p>
+  </div>
+</body>
+</html>

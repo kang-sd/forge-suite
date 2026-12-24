@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canva SD Lite 개인정보처리방침</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.7; color: #222; }
+  h1 { font-size: 24px; border-bottom: 2px solid #7c3aed; padding-bottom: 10px; }
+  h2 { font-size: 17px; margin-top: 28px; color: #6d28d9; }
+  code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  .updated { color: #666; font-size: 13px; }
+</style>
+</head>
+<body>
+  <h1>Canva SD Lite 개인정보처리방침</h1>
+  <p class="updated">최종 수정일: 2026-12-23 · 제공: Kang Seoungdo</p>
+
+  <p>본 확장 프로그램 <strong>Canva SD Lite</strong>(이하 "본 확장")는 Canva(canva.com) 디자인 작업을 돕는 라이트 버전 도구입니다. 본 확장은 사용자의 개인정보를 <strong>외부 서버로 수집·전송·저장하지 않습니다.</strong></p>
+
+  <h2>1. 수집하는 정보</h2>
+  <p>본 확장은 개발자에게 어떠한 개인정보도 전송하지 않으며, 개발자 소유의 서버를 운영하지 않습니다. 다음 정보는 <strong>오직 사용자 브라우저 내부에서만</strong> 처리됩니다.</p>
+  <ul>
+    <li><strong>Gemini API 키</strong>: AI 기획안 생성 및 AI 채팅 기능을 위해 사용자가 직접 입력하며, 브라우저 로컬 저장소(<code>chrome.storage.local</code>)에만 저장됩니다. 개발자는 이 값을 열람할 수 없습니다.</li>
+    <li><strong>테마/설정 값</strong>: 사용자 환경설정도 브라우저 로컬 저장소에만 저장됩니다.</li>
+    <li><strong>Canva 페이지 내용</strong>: 템플릿 검색 및 에셋 수집 기능은 현재 열려 있는 Canva 탭의 화면 요소를 읽어 사용자 화면에 표시할 뿐, 외부로 전송하지 않습니다.</li>
+  </ul>
+
+  <h2>2. 외부로 전송되는 데이터</h2>
+  <p>AI 기획안 생성 및 AI 채팅 기능을 <strong>사용자가 직접 실행할 때에 한해</strong>, 입력한 프롬프트가 사용자 본인의 Gemini API 키를 통해 <strong>Google Gemini API</strong>로 전송됩니다. 이는 사용자가 선택한 경우에만 발생하며, 개발자를 거치지 않고 사용자와 Google 사이에서만 이루어집니다. 해당 데이터 처리는 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a>을 따릅니다.</p>
+
+  <h2>3. 권한 사용 목적</h2>
+  <ul>
+    <li><code>storage</code>: API 키·설정을 로컬에 저장</li>
+    <li><code>scripting</code>, <code>activeTab</code>, <code>tabs</code>: Canva 페이지에서 템플릿 검색 및 주입 실행</li>
+    <li><code>downloads</code>: 추출한 이미지 저장</li>
+    <li><code>clipboardWrite</code>: 텍스트 및 프롬프트 복사</li>
+    <li>호스트 권한 <code>canva.com</code>: Canva 페이지에서만 동작</li>
+  </ul>
+
+  <h2>4. 데이터 공유·판매</h2>
+  <p>본 확장은 어떠한 사용자 데이터도 제3자에게 공유·판매·양도하지 않습니다.</p>
+
+  <h2>5. 문의</h2>
+  <p>본 방침 관련 문의: <strong>seoungdo@gmail.com</strong></p>
+</body>
+</html>

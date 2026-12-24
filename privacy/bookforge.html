@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookForge 개인정보처리방침</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; max-width: 780px; margin: 40px auto; padding: 0 20px; line-height: 1.75; color: #1e293b; background: #f8fafc; }
+  .container { background: #ffffff; padding: 36px; border-radius: 14px; border: 1px solid #e2e8f0; box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
+  h1 { font-size: 24px; border-bottom: 2px solid #2563eb; padding-bottom: 12px; color: #0f172a; display: flex; align-items: center; gap: 8px; }
+  h2 { font-size: 16px; margin-top: 28px; color: #1e40af; border-left: 4px solid #2563eb; padding-left: 10px; }
+  code { background: #eff6ff; color: #1d4ed8; padding: 2px 6px; border-radius: 4px; font-size: 13px; font-weight: 600; }
+  ul { padding-left: 20px; margin: 10px 0; }
+  li { margin-bottom: 8px; }
+  .updated { color: #64748b; font-size: 13px; margin-bottom: 22px; }
+  .notice-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 14px 18px; color: #166534; font-size: 13.5px; margin: 18px 0; line-height: 1.6; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>BookForge 개인정보처리방침</h1>
+    <p class="updated">최종 수정일: 2026-12-23 · 제공: 제미퍼 캔버스 (BookForge)</p>
+
+    <div class="notice-box">
+      <strong>무수집(Zero-Collection) 원칙:</strong> 본 확장 프로그램 <strong>BookForge</strong>는 사용자의 어떠한 개인정보, Google 계정 정보, 작성 중인 전자책 원고 및 첨부 자료를 <strong>개발자의 외부 서버로 수집·전송·저장·판매하지 않습니다.</strong>
+    </div>
+
+    <p>본 확장은 자료 수집부터 AI 목차·원고 집필, EPUB/PDF/3D 플립북 조판, 목업 및 출판 검수까지 지원하는 브라우저 기반 전자책 제작 도구입니다. 모든 데이터 처리는 <strong>사용자의 크롬 브라우저 내부에서만 로컬로 실행</strong>됩니다.</p>
+
+    <h2>1. 수집 및 처리하는 정보 (브라우저 로컬 한정)</h2>
+    <p>본 확장은 별도의 회원가입이나 중앙 백엔드 서버를 운영하지 않으며, 아래 정보는 사용자의 브라우저 로컬 저장소(<code>chrome.storage.local</code>)에만 격리 저장됩니다.</p>
+    <ul>
+      <li><strong>Gemini API 키 (선택사항)</strong>: 사용자가 직접 입력한 경우에 한해 로컬 브라우저에만 저장되며, 개발자는 이를 열람할 수 없습니다.</li>
+      <li><strong>전자책 원고·이미지·설정 값</strong>: 작업 중인 프로젝트의 목차, 챕터 본문, 삽입 이미지(Data URL), 테마 및 환경설정은 브라우저 내부에만 저장됩니다.</li>
+      <li><strong>가져온 문서·참고 자료</strong>: 사용자가 업로드한 로컬 문서(PDF/DOCX/TXT/MD/JSON/HTML), 현재 탭 본문 및 YouTube 자막 텍스트는 브라우저 내부 메모리에서만 파싱·정제됩니다.</li>
+    </ul>
+
+    <h2>2. 외부 서비스와의 직접 통신</h2>
+    <p>본 확장은 사용자가 명시적으로 기능을 실행했을 때에 한해 사용자 본인의 권한으로 아래 외부 서비스와 직접 통신합니다.</p>
+    <ul>
+      <li><strong>Google Gemini / AI Studio</strong>: 사용자가 AI 기획·집필·이미지 프롬프트 실행을 요청한 경우, 열려 있는 Gemini 웹 탭 세션 또는 사용자가 직접 등록한 Gemini API 키를 통해 Google 서비스와 직접 통신합니다. 해당 처리는 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a>을 따릅니다.</li>
+      <li><strong>사용자 지정 웹페이지 / YouTube 자막</strong>: 사용자가 참고 자료 추출 또는 YouTube 자막 일괄 추출 기능을 직접 실행한 경우, 해당 공개 페이지의 메타데이터 및 자막을 브라우저에서 직접 조회하여 로컬 편집기에 불러옵니다.</li>
+    </ul>
+
+    <h2>3. 크롬 확장 권한 사용 목적 (Permission Justification)</h2>
+    <ul>
+      <li><code>sidePanel</code>: 웹 자료 탐색과 동시에 전자책 기획·집필·조판 작업을 진행할 수 있도록 사이드패널 UI 제공</li>
+      <li><code>storage</code>, <code>unlimitedStorage</code>: 전자책 원고, 삽입 이미지, 설정 및 API 키(선택)를 브라우저 로컬에 안전하게 저장</li>
+      <li><code>activeTab</code>, <code>tabs</code>: 현재 열린 탭의 참고 텍스트 추출, 이미지 확대 뷰어(<code>viewer.html</code>) 열기, Gemini 웹 탭 감지·연동</li>
+      <li><code>scripting</code>: 사용자가 요청한 현재 탭의 본문 텍스트 추출 및 Gemini 웹 탭 프롬프트 주입·응답 수집</li>
+      <li><code>downloads</code>: 생성된 EPUB, PDF/인쇄용 문서, 3D 플립북 HTML, 오디오북 대본, 3D 목업 PNG 파일 저장</li>
+      <li><code>clipboardWrite</code>: AI 이미지 프롬프트, 상세페이지 카피, 유통 메타데이터, SNS 마케팅 원고 원클릭 복사</li>
+      <li>호스트 권한 <code>http://*/*</code>, <code>https://*/*</code>: 사용자가 지정한 임의의 웹페이지 참고 자료 수집, YouTube 자막 조회 및 삽입 이미지의 브라우저 내 Base64/Data URL 변환을 위해 필요</li>
+    </ul>
+
+    <h2>4. 제3자 제공 및 데이터 판매 금지</h2>
+    <p>BookForge는 어떠한 경우에도 사용자 데이터, 원고, 이미지, 이용 통계를 제3자, 광고 네트워크, 마케팅 분석 업체에 전송하거나 판매하지 않습니다.</p>
+
+    <h2>5. 개발자 연락처</h2>
+    <p>본 개인정보처리방침 또는 확장 프로그램에 대한 문의는 아래로 연락해 주시기 바랍니다.</p>
+    <p>• 운영자: 제미퍼 캔버스 (Jemifer Canvas)<br>• 이메일: <code>dreamiiing33@gmail.com</code></p>
+  </div>
+</body>
+</html>

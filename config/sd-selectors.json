@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "configVersion": "2026.12.24.1",
+  "updatedAt": "2026-12-24T15:30:00+09:00",
+  "selectors": {
+    "gemini": {
+      "input": [
+        "rich-textarea div[contenteditable=\"true\"]",
+        "rich-textarea [contenteditable=\"true\"]",
+        "div.ql-editor[contenteditable=\"true\"]",
+        "div.rich-textarea[contenteditable=\"true\"]",
+        "div[contenteditable=\"true\"][role=\"textbox\"]",
+        "div[contenteditable=\"true\"]",
+        "[contenteditable=\"true\"]",
+        "[contenteditable=\"plaintext-only\"]",
+        "rich-textarea p",
+        "textarea[aria-label*=\"Prompt\" i]",
+        "textarea[aria-label*=\"프롬프트\" i]",
+        "textarea[aria-label*=\"물어보기\" i]",
+        "textarea[placeholder*=\"물어보기\" i]",
+        "textarea[placeholder*=\"이미지\" i]",
+        "textarea[aria-label*=\"이미지\" i]",
+        "textarea[placeholder*=\"동영상\" i]",
+        "textarea[placeholder*=\"비디오\" i]",
+        "textarea[placeholder*=\"video\" i]",
+        "textarea[aria-label*=\"동영상\" i]",
+        "textarea[aria-label*=\"비디오\" i]",
+        "textarea[aria-label*=\"video\" i]",
+        "input[placeholder*=\"동영상\" i]",
+        "input[placeholder*=\"video\" i]",
+        "input[placeholder*=\"이미지\" i]",
+        "input[placeholder*=\"image\" i]",
+        "input[placeholder*=\"프롬프트\" i]",
+        "input[placeholder*=\"prompt\" i]",
+        "input[type=\"text\"]",
+        "div[aria-label*=\"물어보기\" i]",
+        "div[aria-label*=\"프롬프트\" i]",
+        "div[aria-label*=\"동영상\" i]",
+        "div[aria-label*=\"video\" i]",
+        "div[role=\"textbox\"]",
+        "textarea"
+      ],
+      "send": [
+        "button[aria-label*=\"Send\" i]",
+        "button[aria-label*=\"보내기\" i]",
+        "button[aria-label*=\"전송\" i]",
+        "button[aria-label*=\"제출\" i]",
+        "button[aria-label*=\"Generate\" i]",
+        "button[aria-label*=\"생성\" i]",
+        "button[aria-label*=\"만들기\" i]",
+        "button[aria-label*=\"Create\" i]",
+        "button.send-button",
+        "button[data-test-id=\"send-button\"]",
+        "button[data-test-id=\"generate-button\"]",
+        "div.send-button-container button",
+        "button:has(mat-icon)",
+        ".input-area button:last-child"
+      ],
+      "stop": [
+        "button[aria-label*=\"Stop\" i]",
+        "button[aria-label*=\"중지\" i]",
+        "button[aria-label*=\"stop_circle\" i]",
+        "button[aria-label*=\"응답 생성 중지\" i]",
+        "button.stop-generating-button",
+        "[data-test-id=\"stop-button\"]"
+      ],
+      "loading": [
+        ".result-loading",
+        ".sparkle-loading",
+        ".loading-spinner",
+        ".progress-bar",
+        "mat-progress-bar",
+        "[data-is-streaming=\"true\"]",
+        ".response-container.streaming"
+      ],
+      "response": [
+        "model-response",
+        "div.model-response",
+        "message-content",
+        "div.message-content",
+        ".model-response-text",
+        "div[data-test-id=\"model-response\"]",
+        "response-container",
+        ".response-container-content"
+      ],
+      "fileInput": [
+        "input[type=\"file\"][accept*=\"pdf\" i]",
+        "input[type=\"file\"][multiple]",
+        "input[type=\"file\"]"
+      ],
+      "imageFileInput": [
+        "input-companion-uploader input[type=\"file\"]",
+        "input[type=\"file\"][name=\"Filedata\"]",
+        "input[type=\"file\"][accept*=\"image\"]",
+        "input[type=\"file\"]"
+      ],
+      "uploadChip": [
+        "uploader-file-preview-container",
+        "xap-uploaded-file-preview",
+        "[data-test-id=\"file-preview\"]",
+        ".file-preview",
+        ".uploaded-file-container"
+      ]
+    },
+    "canva": {
+      "editorRoot": [
+        "[contenteditable=\"true\"]",
+        "canvas"
+      ]
+    },
+    "miricanvas": {
+      "editorRoot": [
+        "[contenteditable=\"true\"]",
+        "canvas"
+      ]
+    }
+  }
+}
