@@ -19,7 +19,7 @@
 <body>
   <div class="container">
     <h1>StoryForge 개인정보처리방침</h1>
-    <p class="updated">최종 수정일: 2026-09-15 · 제공: Kang Seoungdo (StoryForge)</p>
+    <p class="updated">최종 수정일: 2026-12-25 · 제공: Kang Seoungdo (StoryForge)</p>
 
     <div class="notice-box">
       <strong>개인정보 보호 원칙:</strong> 본 확장 프로그램 <strong>StoryForge</strong>(이하 "본 확장")는 사용자의 어떠한 개인정보나 기획 데이터를 <strong>개발자 외부 서버로 수집·전송·저장·판매하지 않습니다.</strong>
@@ -30,7 +30,7 @@
     <h2>1. 수집 및 처리하는 정보 (로컬 한정)</h2>
     <p>본 확장은 별도의 회원가입이나 백엔드 데이터 수집 서버를 운영하지 않으며, 아래 정보는 오직 사용자 본인의 크롬 브라우저 로컬 저장소(<code>chrome.storage.local</code>)에만 저장됩니다.</p>
     <ul>
-      <li><strong>Gemini API 키 (선택사항)</strong>: 사용자가 AI 기획 기능을 API로 직접 이용하기 위해 입력한 API 키는 로컬 저장소에 암호화/격리되어 보관되며 개발자는 이를 열람할 수 없습니다.</li>
+      <li><strong>Gemini API 키 (선택사항)</strong>: 사용자가 AI 기획 기능을 API로 직접 이용하기 위해 입력한 API 키는 로컬 저장소에 저장되며(별도 암호화 없음) 개발자는 이를 열람할 수 없습니다.</li>
       <li><strong>작업 기획안 및 히스토리</strong>: 씬별 프롬프트, 등장인물 설정, 최근 작업 복원 목록은 사용자의 편의를 위해 브라우저 로컬 스토리지에만 저장됩니다.</li>
       <li><strong>문서 첨부 파일 (PDF / TXT / MD)</strong>: 사용자가 프롬프트 빌드를 위해 드롭한 문서는 브라우저 내부 메모리에서만 텍스트가 추출되거나 원본 첨부로 처리되며, 개발자 서버로 전송되지 않습니다.</li>
     </ul>
@@ -41,6 +41,9 @@
       <li><strong>Google Gemini (gemini.google.com / Google AI Studio)</strong>: 사용자의 요청에 따라 지시문 및 첨부 문서를 전달하여 스토리/프롬프트를 생성합니다. 해당 데이터 처리는 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a>을 따릅니다.</li>
       <li><strong>Google Flow (flow.google.com / labs.google/fx)</strong>: 사용자가 승인한 이미지 생성 프롬프트를 전달하여 고품질 씬 이미지를 생성합니다.</li>
       <li><strong>Grok (grok.com/imagine)</strong>: 사용자가 승인한 비디오 프롬프트를 전달하여 씬 비디오를 생성합니다.</li>
+      <li><strong>Google 번역 (translate.googleapis.com)</strong>: 번역이 필요한 기능을 실행하면 해당 문장을 Google 번역으로 전송합니다.</li>
+      <li><strong>화면 호환 설정 파일 (kang-sd.github.io)</strong>: Gemini 화면 변경에 대응하기 위한 설정 파일(JSON)을 주기적으로 자동으로 내려받습니다. 실행 코드는 포함하지 않으며, 사용자의 자료를 보내지 않습니다.</li>
+      <li><strong>Forge 시리즈 목록 파일 (kang-sd.github.io)</strong>: 사용자가 "Forge 시리즈" 카드를 펼치면 다른 확장의 스토어 주소 목록(JSON)을 내려받습니다. 사용자의 자료나 입력 내용을 보내지 않습니다.</li>
     </ul>
 
     <h2>3. 크롬 확장 권한 사용 목적 (Permission Justification)</h2>
