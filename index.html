@@ -3,164 +3,509 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Forge Suite — 크롬 확장프로그램 공식 안내</title>
+  <title>Forge Suite — AI 크롬 확장프로그램 공식 포털</title>
   <style>
     :root {
-      color-scheme: light;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --accent: #4f46e5;
-      --accent-soft: #eef2ff;
+      color-scheme: dark;
+      --bg: #070b18;
+      --bg-elev: #0e162b;
+      --card: rgba(15, 23, 42, 0.78);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.11);
+      --accent: #6366f1;
+      --accent2: #06b6d4;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --ok: #10b981;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 85% 0%, rgba(99, 102, 241, 0.25) 0%, transparent 42%),
+        radial-gradient(circle at 10% 35%, rgba(6, 182, 212, 0.16) 0%, transparent 40%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
     }
+    a { color: #a5b4fc; text-decoration: none; }
+    a:hover { text-decoration: underline; }
     .wrap {
-      max-width: 860px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 40px 20px 64px;
+      padding: 28px 20px 72px;
     }
-    header {
-      margin-bottom: 28px;
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .nav-links a { color: #cbd5e1; }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+
+    header.hero {
+      text-align: center;
+      padding: 24px 12px 32px;
+    }
+    .kicker {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      border: 1px solid rgba(165, 180, 252, 0.35);
+      color: #c7d2fe;
+      margin-bottom: 16px;
     }
     h1 {
-      margin: 0 0 8px;
-      font-size: 28px;
-      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4.2vw, 44px);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
     }
     .subtitle {
-      margin: 0;
+      margin: 0 auto 24px;
+      max-width: 680px;
       color: var(--muted);
-      font-size: 15px;
+      font-size: 16px;
     }
     .notice {
-      background: var(--accent-soft);
-      border: 1px solid #c7d2fe;
-      border-radius: 12px;
-      padding: 14px 18px;
-      margin-bottom: 28px;
-      font-size: 14px;
-      color: #312e81;
+      max-width: 820px;
+      margin: 0 auto 38px;
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.16), rgba(6, 182, 212, 0.12));
+      border: 1px solid rgba(129, 140, 248, 0.4);
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-size: 14.5px;
+      color: #e0e7ff;
+    }
+    .section-title {
+      font-size: 22px;
+      margin: 44px 0 16px;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 14px;
-      margin-bottom: 28px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
+      border-radius: 16px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .card:hover {
+      border-color: rgba(129, 140, 248, 0.55);
+      transform: translateY(-2px);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #0f172a;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .card-title-row {
+      display: flex;
+      align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .card h2 {
       margin: 0;
-      font-size: 17px;
+      font-size: 18px;
+      letter-spacing: -0.015em;
     }
-    .card p {
-      margin: 0;
-      font-size: 13.5px;
+    .ver {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .tag {
+      font-size: 13px;
       color: var(--muted);
+    }
+    .features {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: #cbd5e1;
       flex: 1;
     }
-    .card a {
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 13.5px;
+    .features li { margin-bottom: 4px; }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
       font-weight: 600;
+      flex-wrap: wrap;
     }
-    .card a:hover {
-      text-decoration: underline;
+    .pill-store {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: #6ee7b7;
+      font-size: 12px;
     }
-    section.info {
+    .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
-      font-size: 14px;
+      border-radius: 16px;
+      padding: 22px 24px;
+      font-size: 14.5px;
+      color: #cbd5e1;
     }
-    section.info h2 {
-      margin: 0 0 8px;
-      font-size: 16px;
+    .qs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .qs-step {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .qs-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: #818cf8;
+      margin-bottom: 6px;
+    }
+    .qs-step strong { color: #f8fafc; display: block; margin-bottom: 4px; }
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 13.5px;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      color: #6ee7b7;
+      font-weight: 700;
+      font-size: 12.5px;
     }
     code {
-      background: #f1f5f9;
-      padding: 2px 6px;
-      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 7px;
+      border-radius: 6px;
       font-size: 13px;
+      color: #e2e8f0;
+    }
+    details {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 0;
+    }
+    details:last-child { border-bottom: none; }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #f8fafc;
+      font-size: 14.5px;
+    }
+    details p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: #cbd5e1;
     }
     footer {
-      margin-top: 24px;
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: 13px;
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <h1>Forge Suite — 크롬 확장프로그램 공식 안내</h1>
-      <p class="subtitle">독립 개발 크롬 확장프로그램 6종의 개인정보처리방침 및 원격 화면 셀렉터 설정을 제공합니다.</p>
+  <div class="wrap">
+    <nav>
+      <div class="logo"><span class="logo-dot"></span>Forge Suite</div>
+      <div class="nav-links">
+        <a href="#products">제품 6종</a>
+        <a href="#quickstart">빠른 시작</a>
+        <a href="#selector-status">원격 셀렉터 상태</a>
+        <a href="#support">지원 · FAQ</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="kicker">6종 독립 크롬 확장프로그램 · 100% 로컬 우선(Zero-Collection)</div>
+      <h1>기획부터 출판·영상·공문서까지<br>Forge Suite AI 확장프로그램</h1>
+      <p class="subtitle">별도 서버 저장 없이 사용자 브라우저 안에서 안전하게 동작하는 독립형 크롬 확장프로그램 6종의 공식 안내, 개인정보처리방침, 원격 화면 셀렉터 설정 및 고객 지원을 제공합니다.</p>
     </header>
 
     <div class="notice">
-      <strong>서비스 이용 안내:</strong> 오픈 기념으로 현재 모든 기능을 무료로 제공하고 있습니다. 추후 서비스 고도화에 따라 일부 고급 기능은 사전 안내 후 유료로 전환될 수 있으며, 자동 결제는 발생하지 않습니다.
+      <strong>서비스 이용 및 요금 안내:</strong> 오픈 기념으로 현재 6종 모든 기능을 제한 없이 무료로 제공하고 있습니다. 추후 서비스 고도화에 따라 일부 고급 기능은 사전 안내 후 유료로 전환될 수 있으며, 원하시는 분만 선택해 이용하실 수 있습니다. <strong>(자동 결제 없음)</strong>
     </div>
+
+    <h2 class="section-title" id="products">
+      <span>공식 확장프로그램 6종</span>
+      <span class="ver">Chrome Manifest V3 준수</span>
+    </h2>
 
     <div class="grid">
       <article class="card">
-        <h2>Canva SD Lite (SlideGen)</h2>
-        <p>발표 슬라이드 기획 및 템플릿 작업 자동화</p>
-        <a href="privacy/canva-lite.html">개인정보처리방침 보기 →</a>
+        <div class="card-head">
+          <img class="card-icon" src="assets/icons/pageforge.png" alt="PageForge icon">
+          <div>
+            <div class="card-title-row"><h2>PageForge</h2><span class="ver">v0.2.0</span></div>
+            <div class="tag">AI 상세페이지 & 멀티채널 빌더</div>
+          </div>
+        </div>
+        <ul class="features">
+          <li>웹 추출·문서 업로드 기반 7대 채널 OSMU 번들 ZIP</li>
+          <li>블로그 서식 변환 · 카드뉴스 · 배너 스튜디오</li>
+          <li>규칙 기반 표시·광고법 위험 표현 자동 검증</li>
+        </ul>
+        <div class="card-actions">
+          <span class="pill-store">웹스토어 심사 준비</span>
+          <a href="privacy/pageforge.html">개인정보처리방침 →</a>
+        </div>
       </article>
+
       <article class="card">
-        <h2>Miricanvas SD (AssetForge)</h2>
-        <p>홍보 에셋·카드뉴스·템플릿 작업 자동화</p>
-        <a href="privacy/miricanvas-sd.html">개인정보처리방침 보기 →</a>
+        <div class="card-head">
+          <img class="card-icon" src="assets/icons/bookforge.png" alt="BookForge icon">
+          <div>
+            <div class="card-title-row"><h2>BookForge</h2><span class="ver">v0.1.0</span></div>
+            <div class="tag">AI 전자책 올인원 스튜디오</div>
+          </div>
+        </div>
+        <ul class="features">
+          <li>8대 유형 기획 · PDF/DOCX/웹/YouTube 자료 수집</li>
+          <li>6종 테마 EPUB 3.0 / 보안 PDF / 3D 플립북 출력</li>
+          <li>3D 목업 · 북 닥터 출판 전 검수 · 마케팅 킷</li>
+        </ul>
+        <div class="card-actions">
+          <span class="pill-store">웹스토어 심사 준비</span>
+          <a href="privacy/bookforge.html">개인정보처리방침 →</a>
+        </div>
       </article>
+
       <article class="card">
-        <h2>NoteForge</h2>
-        <p>AI 지식 분석 및 HWPX/Word 공문서 스튜디오</p>
-        <a href="privacy/noteforge.html">개인정보처리방침 보기 →</a>
+        <div class="card-head">
+          <img class="card-icon" src="assets/icons/canva-lite.png" alt="Canva SD Lite icon">
+          <div>
+            <div class="card-title-row"><h2>Canva SD Lite</h2><span class="ver">v2.7.2</span></div>
+            <div class="tag">SlideGen · 발표 슬라이드 AI 도우미</div>
+          </div>
+        </div>
+        <ul class="features">
+          <li>키워드 기반 Canva 템플릿 자동 이동·검색</li>
+          <li>발표·카드뉴스·포스터 AI 기획안 스튜디오</li>
+          <li>일반 공개판(제한 해제) · 1:1 디자인 컨설팅</li>
+        </ul>
+        <div class="card-actions">
+          <span class="pill-store">웹스토어 공개 운영</span>
+          <a href="privacy/canva-lite.html">개인정보처리방침 →</a>
+        </div>
       </article>
+
       <article class="card">
-        <h2>StoryForge</h2>
-        <p>스토리 기획 및 멀티미디어 제작 파이프라인</p>
-        <a href="privacy/storyforge.html">개인정보처리방침 보기 →</a>
+        <div class="card-head">
+          <img class="card-icon" src="assets/icons/miricanvas-sd.png" alt="Miricanvas SD icon">
+          <div>
+            <div class="card-title-row"><h2>Miricanvas SD</h2><span class="ver">v2.7.2</span></div>
+            <div class="tag">AssetForge · 미리캔버스 AI & 에셋 리퍼</div>
+          </div>
+        </div>
+        <ul class="features">
+          <li>디자인 이미지·색상·폰트 일괄 추출 & ZIP 저장</li>
+          <li>미리캔버스 템플릿 자동 검색 & AI 기획안</li>
+          <li>일반 공개판(제한 해제) · 슬라이드 텍스트 주입</li>
+        </ul>
+        <div class="card-actions">
+          <span class="pill-store">웹스토어 공개 운영</span>
+          <a href="privacy/miricanvas-sd.html">개인정보처리방침 →</a>
+        </div>
       </article>
+
       <article class="card">
-        <h2>BookForge</h2>
-        <p>자료 수집·집필·EPUB/PDF/3D 플립북 전자책 스튜디오</p>
-        <a href="privacy/bookforge.html">개인정보처리방침 보기 →</a>
+        <div class="card-head">
+          <img class="card-icon" src="assets/icons/noteforge.png" alt="NoteForge icon">
+          <div>
+            <div class="card-title-row"><h2>NoteForge</h2><span class="ver">v2.0.4</span></div>
+            <div class="tag">AI 지식 분석 & 공문서 스튜디오</div>
+          </div>
+        </div>
+        <ul class="features">
+          <li>NotebookLM 스마트 소스 수집 & 12대 스튜디오 제어</li>
+          <li>공문서 표준 위계 HWPX(한글) · Word(.docx) 자동화</li>
+          <li>1초 자가 진단 & 4대 안전 가드 탑재</li>
+        </ul>
+        <div class="card-actions">
+          <span class="pill-store">웹스토어 공개 운영</span>
+          <a href="privacy/noteforge.html">개인정보처리방침 →</a>
+        </div>
       </article>
+
       <article class="card">
-        <h2>PageForge</h2>
-        <p>상세페이지 및 멀티채널 홍보 콘텐츠 빌더</p>
-        <a href="privacy/pageforge.html">개인정보처리방침 보기 →</a>
+        <div class="card-head">
+          <img class="card-icon" src="assets/icons/storyforge.png" alt="StoryForge icon">
+          <div>
+            <div class="card-title-row"><h2>StoryForge</h2><span class="ver">v4.0.3</span></div>
+            <div class="tag">5단계 AI 영상 제작 AutoFlow</div>
+          </div>
+        </div>
+        <ul class="features">
+          <li>15종 장르 스토리 빌더 & PDF/TXT 원문 분석</li>
+          <li>Google Flow 장면 이미지 · Grok 영상 순차 자동화</li>
+          <li>유튜브 16:9 썸네일 & SEO 배포 패키지 생성</li>
+        </ul>
+        <div class="card-actions">
+          <span class="pill-store">웹스토어 공개 운영</span>
+          <a href="privacy/storyforge.html">개인정보처리방침 →</a>
+        </div>
       </article>
     </div>
 
-    <section class="info">
-      <h2>원격 화면 셀렉터 설정 (MV3 준수 · 비실행 데이터)</h2>
-      <p>확장 프로그램의 기능 코드는 Chrome 웹스토어를 통해서만 업데이트됩니다. 아래 정적 JSON 파일은 Google Gemini 등 외부 웹 화면의 CSS 선택자 변경 시 신속한 호환성 복구를 위한 순수 데이터 목록입니다.</p>
-      <p><a href="config/sd-selectors.json"><code>config/sd-selectors.json</code> 열기 →</a></p>
+    <h2 class="section-title" id="quickstart">공통 빠른 시작 (60초)</h2>
+    <section class="panel">
+      <div class="qs-grid">
+        <div class="qs-step">
+          <div class="qs-num">STEP 01</div>
+          <strong>간편 모드로 사이드패널 열기</strong>
+          초보자에게 불필요한 고급 옵션이 기본 접힘 처리되어 있어 첫 화면이 깔끔합니다.
+        </div>
+        <div class="qs-step">
+          <div class="qs-num">STEP 02</div>
+          <strong>10초 예시 체험 & 샘플 입력</strong>
+          API 호출 없이 완성 예시 모달을 미리 보고, 샘플 데이터로 흐름을 즉시 익힐 수 있습니다.
+        </div>
+        <div class="qs-step">
+          <div class="qs-num">STEP 03</div>
+          <strong>막혀도 원클릭 자가 복구</strong>
+          탭 미실행·로그인 필요·화면 변경 등 6종 오류를 자동 분류하고 즉시 해결 버튼을 안내합니다.
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title" id="selector-status">원격 화면 셀렉터 설정 (MV3 준수 · 비실행 JSON)</h2>
+    <section class="panel">
+      <p style="margin-top:0;">확장프로그램의 모든 실행 코드는 Chrome 웹스토어를 통해서만 업데이트됩니다. 아래 정적 JSON 파일은 Google Gemini 등 외부 웹 화면의 CSS 선택자가 바뀔 때 신속한 호환성 복구를 위해 내려받는 순수 데이터 목록입니다.</p>
+      <div class="status-row">
+        <span class="status-badge" id="sel-badge">설정 파일 확인 중...</span>
+        <span id="sel-meta">정적 데이터 URL: <a href="config/sd-selectors.json"><code>config/sd-selectors.json</code></a></span>
+      </div>
+    </section>
+
+    <h2 class="section-title" id="support">지원 & 자주 묻는 질문 (FAQ)</h2>
+    <section class="panel">
+      <p style="margin-top:0;">문의 및 오류 제보: <strong>seoungdo@gmail.com</strong> (제보 시 확장프로그램 내 <code>비식별 진단 리포트 복사</code> 내용을 함께 보내주시면 빠르게 도와드립니다.)</p>
+      <details>
+        <summary>Q. 현재 정말 모든 기능이 무료인가요? 자동 결제되지는 않나요?</summary>
+        <p>네, 오픈 기념으로 6종 모두 무료로 이용하실 수 있으며 카드 등록이나 자동 결제는 전혀 발생하지 않습니다. 추후 일부 고급 기능이 유료화될 경우 사전에 명확히 안내드립니다.</p>
+      </details>
+      <details>
+        <summary>Q. 작성한 원고·문서·API 키가 외부 개발자 서버에 저장되나요?</summary>
+        <p>아니요. Forge Suite 6종 모두 개발자 백엔드 수집 없이 사용자 브라우저의 로컬 저장소(chrome.storage.local)에만 보관됩니다.</p>
+      </details>
+      <details>
+        <summary>Q. Gemini 등 외부 AI 웹 연동이 갑자기 동작하지 않을 때는 어떻게 하나요?</summary>
+        <p>확장프로그램 상단 안내 바의 원클릭 복구 버튼을 누르거나 [셀렉터 동기화] 버튼으로 최신 화면 선택자 JSON을 받아온 뒤 다시 시도해 주세요.</p>
+      </details>
+      <details>
+        <summary>Q. Canva SD Lite와 Miricanvas SD는 특정 기관 계정만 써야 하나요?</summary>
+        <p>아니요. v2.7.x 일반 공개판부터 특정 기관·도메인 제한과 identity 권한이 모두 제거되어 누구나 자유롭게 사용하실 수 있습니다.</p>
+      </details>
     </section>
 
     <footer>
-      문의: <strong>seoungdo@gmail.com</strong> · 제공: Kang Seoungdo
+      <div>© 2026 Forge Suite · 제공: Kang Seoungdo</div>
+      <div>문의: <strong>seoungdo@gmail.com</strong></div>
     </footer>
-  </main>
+  </div>
+
+  <script>
+    (function () {
+      var badge = document.getElementById('sel-badge');
+      var meta = document.getElementById('sel-meta');
+      fetch('config/sd-selectors.json', { cache: 'no-store' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function (cfg) {
+          badge.textContent = '정상 운영 중 · v' + (cfg.configVersion || 'unknown');
+          var updated = cfg.updatedAt ? ' · 업데이트: ' + cfg.updatedAt : '';
+          meta.innerHTML = 'schemaVersion ' + (cfg.schemaVersion || 1) + updated + ' · <a href="config/sd-selectors.json"><code>config/sd-selectors.json</code> 열기 →</a>';
+        })
+        .catch(function () {
+          badge.textContent = '정적 설정 파일 제공 중';
+        });
+    })();
+  </script>
 </body>
 </html>
