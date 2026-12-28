@@ -102,6 +102,56 @@
       color: var(--muted);
       font-size: 16px;
     }
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid rgba(165, 180, 252, 0.4);
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      color: #fff;
+    }
+    .btn-cta.secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border);
+      color: #e2e8f0;
+    }
+    .btn-cta:hover { text-decoration: none; filter: brightness(1.08); }
+    .pill-store-link {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .pill-store-link:hover { text-decoration: none; background: rgba(16, 185, 129, 0.24); }
+    .pill-review {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.36);
+      color: #fcd34d;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .card-right-links {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
     .notice {
       max-width: 820px;
       margin: 0 auto 38px;
@@ -294,6 +344,8 @@
       <div class="logo"><span class="logo-dot"></span>Forge Suite</div>
       <div class="nav-links">
         <a href="#products">제품 6종</a>
+        <a href="catalog.html">제품 카탈로그</a>
+        <a href="manual/index.html">사용설명서</a>
         <a href="#quickstart">빠른 시작</a>
         <a href="#selector-status">원격 셀렉터 상태</a>
         <a href="#support">지원 · FAQ</a>
@@ -304,6 +356,10 @@
       <div class="kicker">6종 독립 크롬 확장프로그램 · 100% 로컬 우선(Zero-Collection)</div>
       <h1>기획부터 출판·영상·공문서까지<br>Forge Suite AI 확장프로그램</h1>
       <p class="subtitle">별도 서버 저장 없이 사용자 브라우저 안에서 안전하게 동작하는 독립형 크롬 확장프로그램 6종의 공식 안내, 개인정보처리방침, 원격 화면 셀렉터 설정 및 고객 지원을 제공합니다.</p>
+      <div class="hero-cta">
+        <a class="btn-cta" href="catalog.html">6종 제품 카탈로그 보기 →</a>
+        <a class="btn-cta secondary" href="manual/index.html">종합 사용설명서 보기 →</a>
+      </div>
     </header>
 
     <div class="notice">
@@ -330,8 +386,11 @@
           <li>규칙 기반 표시·광고법 위험 표현 자동 검증</li>
         </ul>
         <div class="card-actions">
-          <span class="pill-store">웹스토어 심사 준비</span>
-          <a href="privacy/pageforge.html">개인정보처리방침 →</a>
+          <span class="pill-review">웹스토어 심사 중</span>
+          <div class="card-right-links">
+            <a href="manual/pageforge.html">사용설명서 →</a>
+            <a href="privacy/pageforge.html">개인정보처리방침</a>
+          </div>
         </div>
       </article>
 
@@ -339,8 +398,8 @@
         <div class="card-head">
           <img class="card-icon" src="assets/icons/bookforge.png" alt="BookForge icon">
           <div>
-            <div class="card-title-row"><h2>BookForge</h2><span class="ver">v0.1.0</span></div>
-            <div class="tag">AI 전자책 올인원 스튜디오</div>
+            <div class="card-title-row"><h2>BookForge</h2><span class="ver">v0.1.1</span></div>
+            <div class="tag">전자책 제작 스튜디오</div>
           </div>
         </div>
         <ul class="features">
@@ -349,8 +408,11 @@
           <li>3D 목업 · 북 닥터 출판 전 검수 · 마케팅 킷</li>
         </ul>
         <div class="card-actions">
-          <span class="pill-store">웹스토어 심사 준비</span>
-          <a href="privacy/bookforge.html">개인정보처리방침 →</a>
+          <span class="pill-review">웹스토어 심사 중</span>
+          <div class="card-right-links">
+            <a href="manual/bookforge.html">사용설명서 →</a>
+            <a href="privacy/bookforge.html">개인정보처리방침</a>
+          </div>
         </div>
       </article>
 
@@ -368,8 +430,11 @@
           <li>일반 공개판(제한 해제) · 1:1 디자인 컨설팅</li>
         </ul>
         <div class="card-actions">
-          <span class="pill-store">웹스토어 공개 운영</span>
-          <a href="privacy/canva-lite.html">개인정보처리방침 →</a>
+          <a class="pill-store-link" href="https://chromewebstore.google.com/detail/canva-sd-lite/jphbigfnkgommhpidkhipoehoibdefid" target="_blank" rel="noopener">웹스토어 공개 운영 →</a>
+          <div class="card-right-links">
+            <a href="manual/canva-lite.html">사용설명서 →</a>
+            <a href="privacy/canva-lite.html">개인정보처리방침</a>
+          </div>
         </div>
       </article>
 
@@ -387,8 +452,11 @@
           <li>일반 공개판(제한 해제) · 슬라이드 텍스트 주입</li>
         </ul>
         <div class="card-actions">
-          <span class="pill-store">웹스토어 공개 운영</span>
-          <a href="privacy/miricanvas-sd.html">개인정보처리방침 →</a>
+          <a class="pill-store-link" href="https://chromewebstore.google.com/detail/miricanvas-sd/faacpoljjbalmiennhdjpgakikacikbb" target="_blank" rel="noopener">웹스토어 공개 운영 →</a>
+          <div class="card-right-links">
+            <a href="manual/miricanvas-sd.html">사용설명서 →</a>
+            <a href="privacy/miricanvas-sd.html">개인정보처리방침</a>
+          </div>
         </div>
       </article>
 
@@ -406,8 +474,11 @@
           <li>1초 자가 진단 & 4대 안전 가드 탑재</li>
         </ul>
         <div class="card-actions">
-          <span class="pill-store">웹스토어 공개 운영</span>
-          <a href="privacy/noteforge.html">개인정보처리방침 →</a>
+          <a class="pill-store-link" href="https://chromewebstore.google.com/detail/bkenfeglbiaglpjgdmoccjgeihbpknhd" target="_blank" rel="noopener">웹스토어 공개 운영 →</a>
+          <div class="card-right-links">
+            <a href="manual/noteforge.html">사용설명서 →</a>
+            <a href="privacy/noteforge.html">개인정보처리방침</a>
+          </div>
         </div>
       </article>
 
@@ -425,8 +496,11 @@
           <li>유튜브 16:9 썸네일 & SEO 배포 패키지 생성</li>
         </ul>
         <div class="card-actions">
-          <span class="pill-store">웹스토어 공개 운영</span>
-          <a href="privacy/storyforge.html">개인정보처리방침 →</a>
+          <a class="pill-store-link" href="https://chromewebstore.google.com/detail/storyforge/kkikfhoedfghipnklamfkjchlphmkafn" target="_blank" rel="noopener">웹스토어 공개 운영 →</a>
+          <div class="card-right-links">
+            <a href="manual/storyforge.html">사용설명서 →</a>
+            <a href="privacy/storyforge.html">개인정보처리방침</a>
+          </div>
         </div>
       </article>
     </div>

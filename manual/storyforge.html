@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StoryForge v4.0.3 사용설명서 — Forge Suite</title>
+  <style>
+:root {
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --surface: #f8fafc;
+  --surface-2: #f1f5f9;
+  --white: #ffffff;
+  --brand: #2563eb;
+  --brand-soft: #eff6ff;
+  --ok: #059669;
+  --ok-soft: #ecfdf5;
+  --warn: #b45309;
+  --warn-soft: #fffbeb;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Segoe UI", -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--surface);
+  line-height: 1.62;
+  font-size: 14px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+a { color: #2563eb; text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; height: auto; display: block; }
+code {
+  font-family: Consolas, "Courier New", monospace;
+  background: #f1f5f9;
+  color: #1e293b;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+/* 상단 웹 내비게이션 (인쇄 시 숨김) */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  color: var(--ink);
+  font-size: 15px;
+}
+.brand-mark {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  display: inline-block;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 600;
+}
+.nav-links a { color: var(--ink-2); }
+.nav-links a.active { color: #2563eb; }
+.btn-print {
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-print:hover { background: var(--surface-2); }
+
+/* 본문 컨테이너 */
+.page-wrap {
+  max-width: 980px;
+  margin: 24px auto 60px;
+  padding: 0 18px;
+}
+.sheet {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 34px 38px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+}
+
+/* 사이드바 레이아웃 (통합 사용설명서 웹 열람용) */
+.layout-sidebar {
+  max-width: 1280px;
+  margin: 20px auto 60px;
+  padding: 0 18px;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.sidebar {
+  position: sticky;
+  top: 66px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  max-height: calc(100vh - 86px);
+  overflow-y: auto;
+}
+.sidebar-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 8px;
+}
+.search-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 12.5px;
+  margin-bottom: 12px;
+  font-family: inherit;
+}
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.toc-list li { margin-bottom: 4px; }
+.toc-list a {
+  display: block;
+  padding: 5px 8px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.toc-list a:hover {
+  background: var(--surface-2);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+/* 표지 */
+.cover {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 58%, #312e81 100%);
+  color: #f8fafc;
+  border: none;
+  padding: 46px 42px;
+  position: relative;
+  overflow: hidden;
+}
+.cover-kicker {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 12px;
+  font-weight: 700;
+  color: #e0e7ff;
+  margin-bottom: 14px;
+}
+.cover h1 {
+  margin: 0 0 12px;
+  font-size: 32px;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+}
+.cover p.lead {
+  margin: 0 0 24px;
+  font-size: 15px;
+  color: #cbd5e1;
+  max-width: 680px;
+}
+.cover-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+.cover-badge {
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(110, 231, 183, 0.4);
+  color: #a7f3d0;
+}
+.cover-badge.neutral {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #e2e8f0;
+}
+.cover-icons {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+.cover-icon-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 12px 8px;
+  text-align: center;
+}
+.cover-icon-card img {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  margin: 0 auto 7px;
+  background: #fff;
+}
+.cover-icon-card strong {
+  display: block;
+  font-size: 12px;
+  color: #fff;
+}
+.cover-icon-card span {
+  display: block;
+  font-size: 10.5px;
+  color: #cbd5e1;
+}
+.cover-meta {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+/* 제품 헤더 */
+.prod-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--accent, var(--brand));
+  margin-bottom: 18px;
+}
+.prod-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+  background: #fff;
+}
+.prod-head-main { flex: 1; min-width: 0; }
+.prod-kicker {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--accent, var(--brand));
+  letter-spacing: 0.03em;
+  margin-bottom: 2px;
+}
+.prod-head h2, .prod-head h1 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.prod-tagline {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+.prod-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pill-ver {
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.pill-ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border: 1px solid #a7f3d0;
+}
+.pill-warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border: 1px solid #fde68a;
+}
+
+/* 섹션 제목 */
+.sec-title {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 22px 0 10px;
+  letter-spacing: -0.015em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--accent, var(--brand));
+  color: #fff;
+}
+.sub-title {
+  font-size: 14px;
+  font-weight: 800;
+  margin: 14px 0 6px;
+  color: var(--ink);
+}
+
+/* 표 */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 14px;
+  font-size: 12.2px;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--surface-2);
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+tr:nth-child(even) td { background: #fbfdff; }
+
+/* 카드·그리드 */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 15px;
+  break-inside: avoid;
+}
+.box.accent-box {
+  background: var(--accent-soft, var(--brand-soft));
+  border-color: rgba(37, 99, 235, 0.22);
+}
+.box h4 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.clean-list {
+  margin: 4px 0 0;
+  padding-left: 17px;
+  font-size: 12.8px;
+  color: var(--ink-2);
+}
+.clean-list li { margin-bottom: 4px; }
+
+/* 스크린샷 */
+.shot-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.shot-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+figure.shot {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  break-inside: avoid;
+}
+figure.shot img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  border-bottom: 1px solid var(--line);
+}
+figure.shot figcaption {
+  padding: 7px 10px;
+  font-size: 11px;
+  color: var(--ink-2);
+  font-weight: 600;
+  line-height: 1.38;
+}
+
+/* 흐름 바 */
+.flow-bar {
+  background: var(--accent-soft, var(--brand-soft));
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent, var(--brand));
+  border-radius: 9px;
+  padding: 10px 14px;
+  font-size: 12.6px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 10px 0 14px;
+}
+
+/* 단계 카드 */
+.step-item {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent, var(--brand));
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 9px;
+  background: var(--white);
+  break-inside: avoid;
+}
+.step-item strong {
+  display: block;
+  font-size: 13px;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.step-item p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+/* OSMU 파이프라인 */
+.osmu-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.osmu-card {
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--c, #2563eb);
+  border-radius: 10px;
+  padding: 11px 10px;
+  background: var(--white);
+  break-inside: avoid;
+}
+.osmu-step {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--c, #2563eb);
+  margin-bottom: 3px;
+}
+.osmu-card strong {
+  display: block;
+  font-size: 12.8px;
+  margin-bottom: 4px;
+}
+.osmu-card p {
+  margin: 0;
+  font-size: 11.4px;
+  color: var(--ink-2);
+  line-height: 1.42;
+}
+
+/* 알림 박스 */
+.callout {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-left: 4px solid #0284c7;
+  border-radius: 10px;
+  padding: 12px 15px;
+  font-size: 12.5px;
+  color: #0c4a6e;
+  margin: 12px 0;
+  break-inside: avoid;
+}
+.callout.warn {
+  background: #fffbeb;
+  border-color: #fde68a;
+  border-left-color: #d97706;
+  color: #78350f;
+}
+.callout.ok {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  border-left-color: #059669;
+  color: #064e3b;
+}
+
+/* 매뉴얼 카드 그리드 (허브) */
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0 18px;
+}
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px;
+  background: var(--white);
+  color: var(--ink);
+  transition: border-color 0.15s ease;
+}
+.hub-card:hover {
+  border-color: #6366f1;
+  text-decoration: none;
+}
+.hub-card-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.hub-card-top img {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+}
+.hub-card strong { font-size: 13.5px; display: block; }
+.hub-card small { font-size: 11px; color: var(--muted); }
+.hub-card p { margin: 0; font-size: 11.8px; color: var(--ink-2); }
+
+/* 문서 푸터 */
+.doc-footer {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* 페이지 구분 (PDF 인쇄용) */
+.page-break { page-break-before: always; break-before: page; }
+.avoid-break { break-inside: avoid; page-break-inside: avoid; }
+.hidden-by-search { display: none !important; }
+
+/* 반응형 */
+@media (max-width: 900px) {
+  .layout-sidebar { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .cover-icons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .osmu-grid, .hub-grid, .shot-grid-3, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .sheet { padding: 20px 16px; }
+  .cover { padding: 28px 20px; }
+  .grid-2, .shot-grid-2, .shot-grid-3, .osmu-grid, .hub-grid, .grid-3 { grid-template-columns: 1fr; }
+  .prod-head { flex-wrap: wrap; }
+  .prod-badges { align-items: flex-start; flex-direction: row; }
+}
+
+/* A4 PDF 인쇄 최적화 */
+@page {
+  size: A4;
+  margin: 12mm 12mm 13mm 12mm;
+}
+@media print {
+  body { background: #fff; font-size: 10pt; line-height: 1.5; }
+  .topbar, .sidebar, .no-print { display: none !important; }
+  .page-wrap, .layout-sidebar {
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .sheet {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    margin: 0 0 8mm 0;
+  }
+  .cover {
+    border-radius: 10px;
+    padding: 36px 30px;
+    min-height: 245mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .cover-icons { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 7px !important; }
+  .cover-icon-card { padding: 10px 5px !important; }
+  .cover-icon-card img { width: 38px !important; height: 38px !important; }
+  .cover-icon-card strong { font-size: 9pt !important; }
+  .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 9px !important; }
+  .shot-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .shot-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+  a { color: inherit; text-decoration: none; }
+  .prod-head { margin-bottom: 12px; padding-bottom: 10px; }
+  .prod-icon { width: 48px; height: 48px; }
+  .prod-head h2, .prod-head h1 { font-size: 19pt; }
+  .sec-title { font-size: 13pt; margin: 14px 0 6px; }
+  table { font-size: 8.6pt; }
+  th, td { padding: 5px 7px; }
+  figure.shot figcaption { font-size: 8pt; padding: 5px 7px; }
+  .step-item { padding: 7px 11px; margin-bottom: 6px; }
+  .step-item p { font-size: 9pt; }
+  .box { padding: 9px 11px; }
+  .clean-list { font-size: 9pt; }
+  .osmu-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <a class="brand-link" href="../index.html"><span class="brand-mark"></span>Forge Suite</a>
+    <nav class="nav-links">
+      <a href="../index.html">공식 포털</a>
+      <a href="../catalog.html" class="">제품 카탈로그</a>
+      <a href="index.html" class="active">종합 사용설명서</a>
+      <a href="https://kang-sd.github.io/forge-suite/#support">지원 · FAQ</a>
+      <button type="button" class="btn-print" onclick="window.print()">PDF / 인쇄</button>
+    </nav>
+  </div>
+</header>
+
+<main class="page-wrap">
+  
+<section class="sheet " id="manual-storyforge" style="--accent:#7c3aed;--accent-soft:#f5f3ff;" data-searchable="StoryForge StoryForge 기획부터 Google Flow 이미지·Grok 영상·유튜브 SEO까지 5단계 순서 잠금 자동화">
+  <div class="prod-head">
+    <img class="prod-icon" src="../assets/icons/storyforge.png" alt="StoryForge icon">
+    <div class="prod-head-main">
+      <div class="prod-kicker">USER MANUAL 04 · AI 영상 · 스토리 파이프라인</div>
+      <h1>StoryForge 사용설명서</h1>
+      <p class="prod-tagline">기획부터 Google Flow 이미지·Grok 영상·유튜브 SEO까지 5단계 순서 잠금 자동화</p>
+    </div>
+    <div class="prod-badges">
+      <span class="pill pill-ver">v4.0.3</span>
+      <a class="pill pill-ok" href="https://chromewebstore.google.com/detail/storyforge/kkikfhoedfghipnklamfkjchlphmkafn" target="_blank" rel="noopener">웹스토어 공개 운영 →</a>
+    </div>
+  </div>
+
+  <h2 class="sec-title"><span class="sec-num">01</span>제품 개요 및 핵심 장점</h2>
+  <p style="margin:0 0 10px;font-size:13px;color:var(--ink-2);">StoryForge(스토리포지)는 AI 영상 제작의 전 과정을 &#x27;5단계 순서 잠금(AutoFlow)&#x27;으로 안정화한 크리에이터 전용 스튜디오입니다. 15종 영상 장르 프리셋과 시나리오 빌더로 기획안을 만든 뒤, 캐릭터 일관성 유지 레퍼런스 생성부터 Google Flow 장면 이미지, Grok 영상 클립 렌더링, 유튜브 썸네일·SEO 메타데이터까지 한 번에 연결합니다.</p>
+  <div class="grid-2">
+    <div class="box accent-box">
+      <h4>핵심 장점</h4>
+      <ul class="clean-list"><li>15종 영상 장르 프리셋과 톤/무드, 씬 수, 종횡비(9:16, 16:9, 1:1, 4:3) 정밀 설정</li>
+<li>PDF/TXT 기사·보고서 첨부 → Gemini 원문 분석 및 추천 시나리오 생성</li>
+<li>실사/PSA, 픽사3D, 수묵담채(역사), 클레이ASMR, SF/판타지 등 화풍 선택</li>
+<li>5단계 순서 잠금(AutoFlow)으로 단계 누락 없이 캐릭터·장면·영상·배포 패키지 완주</li>
+<li>계정 보호 속도 가이드 및 비식별 진단·원격 셀렉터 동기화 탑재</li></ul>
+    </div>
+    <div class="box">
+      <h4>기본 정보</h4>
+      <ul class="clean-list">
+        <li><strong>스토어 이름:</strong> StoryForge</li>
+        <li><strong>브랜드 / 버전:</strong> StoryForge · v4.0.3</li>
+        <li><strong>주 AI 엔진:</strong> 구독 Gemini 웹 탭 + Google Flow + Grok</li>
+        <li><strong>추천 대상:</strong> 유튜버, 숏폼 크리에이터, 홍보 영상 제작자, 교육 콘텐츠 개발자</li>
+        <li><strong>개인정보처리방침:</strong> <a href="https://kang-sd.github.io/forge-suite/privacy/storyforge.html">열기 →</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec-title"><span class="sec-num">02</span>설치 및 최초 60초 시작</h2>
+  <div class="grid-2">
+    <div class="box">
+      <h4>설치 방법</h4>
+      <ul class="clean-list">
+        <li>Chrome 웹스토어에서 <strong>Chrome에 추가</strong>를 눌러 설치합니다. (<a href="https://chromewebstore.google.com/detail/storyforge/kkikfhoedfghipnklamfkjchlphmkafn" target="_blank" rel="noopener">스토어 열기 →</a>)</li>
+        <li>설치 후 우측 상단 퍼즐 아이콘에서 <strong>StoryForge</strong>을 고정(Pin)해 두면 편리합니다.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>AI 엔진 준비 &amp; 빠른 시작</h4>
+      <ul class="clean-list">
+        <li>기본값은 구독 웹 탭 연동입니다. Chrome에서 Gemini 또는 NotebookLM에 로그인해 두세요.</li>
+        <li>첫 실행 시 <strong>간편 모드</strong>와 <strong>60초 빠른 시작 · 10초 예시 체험</strong>으로 흐름을 바로 익힐 수 있습니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec-title"><span class="sec-num">03</span>화면 구성 안내 (실제 UI 기준)</h2>
+  <div class="shot-grid-3">
+    <figure class="shot">
+      <img src="../assets/docs/storyforge/01.jpg" alt="스토리 &amp; 이미지 빌더 · 5단계 자동화 (AutoFlow)">
+      <figcaption>스토리 &amp; 이미지 빌더 · 5단계 자동화 (AutoFlow)</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="../assets/docs/storyforge/02.jpg" alt="스토리 &amp; 이미지 프롬프트 빌더 세부 설정">
+      <figcaption>스토리 &amp; 이미지 프롬프트 빌더 세부 설정</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="../assets/docs/storyforge/03.jpg" alt="생성 결과·배포 패키지 — 유튜브 썸네일 및 SEO 메타데이터">
+      <figcaption>생성 결과·배포 패키지 — 유튜브 썸네일 및 SEO 메타데이터</figcaption>
+    </figure>
+  </div>
+  <table>
+    <thead><tr><th>메뉴 / 탭 이름</th><th>주요 기능</th></tr></thead>
+    <tbody><tr><th style='width:24%;'>스토리 &amp; 이미지 빌드</th><td>15종 장르, 화풍(실사/PSA, 픽사3D, 수묵담채, 클레이ASMR, SF/판타지 등), 씬 수, 종횡비를 설정합니다. &#x27;추천 불러오기&#x27;, &#x27;제미나이 도움받기&#x27;, &#x27;Gemini AI로 생성&#x27;, &#x27;프롬프트 미리보기&#x27;, &#x27;제미나이에서 가져오기&#x27;로 기획안을 완성한 뒤 &#x27;5단계 자동화(AutoFlow)로 바로 보내기&#x27;로 넘깁니다.</td></tr>
+<tr><th style='width:24%;'>5단계 자동화 (AutoFlow)</th><td>Step 1 파싱(&#x27;파싱 시작&#x27; 또는 수동 입력 모드) → Step 2 캐릭터 레퍼런스(&#x27;레퍼런스 생성&#x27;) → Step 3 장면 이미지(&#x27;Flow 자산 스캔&#x27;, &#x27;AI 프롬프트 향상&#x27;, &#x27;Flow 탭으로 이동&#x27;) → Step 4 Grok 영상 클립 일괄 생성(4초/8초/10초) → Step 5 유튜브 썸네일·SEO 배포 패키지 순서로 진행합니다.</td></tr>
+<tr><th style='width:24%;'>설정 및 가이드</th><td>다크/라이트 테마 전환, 간편/전문가 모드, 계정 보호 속도 가이드, 선택형 API 키, 원격 셀렉터 동기화, 진단 리포트 복사를 제공합니다.</td></tr></tbody>
+  </table>
+
+  <h2 class="sec-title"><span class="sec-num">04</span>단계별 실전 사용법</h2>
+  <div class="flow-bar">워크플로 요약: Step 1 파싱 → Step 2 캐릭터 → Step 3 Flow 장면 이미지 → Step 4 Grok 영상 → Step 5 유튜브 배포 킷</div>
+  <div class="step-item"><strong>1단계 · 기획안 작성 (스토리 &amp; 이미지 빌드)</strong><p>장르, 분위기, 화풍, 장면 수, 화면비(숏폼 9:16 / 유튜브 16:9)를 고르고 주제를 입력합니다. 필요하면 PDF/TXT 자료를 첨부한 뒤 &#x27;Gemini AI로 생성&#x27;을 실행해 마스터 기획안을 완성합니다.</p></div>
+<div class="step-item"><strong>2단계 · Step 1 [파싱]</strong><p>&#x27;5단계 자동화(AutoFlow)로 바로 보내기&#x27;를 누르고 &#x27;파싱 시작&#x27;을 실행해 캐릭터, 장면 프롬프트, 비디오 프롬프트, 썸네일 정보를 자동 분리합니다. 이상이 없으면 &#x27;확인 → Step 2&#x27;를 누릅니다.</p></div>
+<div class="step-item"><strong>3단계 · Step 2 [캐릭터 레퍼런스]</strong><p>&#x27;레퍼런스 생성&#x27;을 실행해 이후 장면에서 인물이 달라지지 않도록 기준 이미지를 만듭니다. 진행 중 중단이 필요하면 &#x27;중지&#x27;, 이미 이미지가 있다면 &#x27;건너뛰기&#x27;를 사용합니다.</p></div>
+<div class="step-item"><strong>4단계 · Step 3 [장면 이미지 · Google Flow]</strong><p>상단 &#x27;Flow 탭으로 이동&#x27;으로 Google Flow를 연 뒤 순차적으로 장면 이미지를 생성·확인합니다. 프롬프트 보강이 필요하면 &#x27;AI 프롬프트 향상&#x27;을 활용합니다.</p></div>
+<div class="step-item"><strong>5단계 · Step 4 [영상 생성 · Grok] &amp; Step 5 [배포 패키지]</strong><p>Grok 연동으로 씬별 4초/8초/10초 비디오 클립을 생성·저장한 뒤, 마지막으로 유튜브 16:9 썸네일과 SEO 제목 3종·설명란·해시태그를 복사해 업로드를 준비합니다.</p></div>
+
+  <h2 class="sec-title"><span class="sec-num">05</span>다른 Forge 확장과의 연계 팁</h2>
+  <div class="box">
+    <ul class="clean-list"><li>PageForge 편집기의 &#x27;StoryForge 영상 스튜디오로 전송&#x27; 버튼으로 홍보 콘텐츠를 바로 영상 시나리오 파이프라인으로 넘길 수 있습니다.</li>
+<li>NoteForge의 조사·요약 보고서를 PDF/TXT로 저장해 StoryForge에 첨부하면 근거 기반 정보형 영상 대본이 완성됩니다.</li>
+<li>완성된 썸네일 문구·장면 이미지는 Canva SD Lite나 Miricanvas SD에서 카드뉴스 재활용 소재로 쓸 수 있습니다.</li></ul>
+  </div>
+  <div class="callout">StoryForge는 사용자 브라우저 탭에서 안정적인 자동 입력을 수행하기 위해 Chrome debugger 권한을 사용하며, 이는 Google Flow·Grok 등 사용자의 명시적 작업 탭에서만 동작합니다. 외부 서버로 계정이나 콘텐츠를 수집하지 않으며, 안정적 이용을 위해 내장 계정 보호 속도 가이드를 권장합니다.</div>
+
+  
+  <h2 class="sec-title"><span class="sec-num">06</span>문제 해결 및 자가 복구</h2>
+  <p style="margin:0 0 8px;font-size:12.6px;color:var(--ink-2);">외부 웹 화면 변경이나 일시적 오류가 발생하면 상단 안내 바의 원클릭 복구 버튼을 사용하거나 아래 표를 확인하세요.</p>
+  <table>
+    <thead><tr><th>오류 코드</th><th>증상</th><th>해결 방법</th></tr></thead>
+    <tbody>
+      <tr><td><code>GEMINI_TAB</code></td><td>Gemini 탭을 찾을 수 없음</td><td>상단 &#x27;Gemini 탭 열기&#x27; 원클릭 복구 버튼으로 https://gemini.google.com/app 을 새 탭으로 열고 다시 실행하세요.</td></tr><tr><td><code>LOGIN_REQUIRED</code></td><td>로그인 세션 필요 또는 만료</td><td>열린 Gemini/NotebookLM 탭에서 Google 계정 로그인 상태를 확인하고 페이지를 새로고침(F5)하세요.</td></tr><tr><td><code>TIMEOUT</code></td><td>AI 응답 시간 초과</td><td>네트워크 지연 또는 긴 프롬프트가 원인일 수 있습니다. 응답 완료를 확인한 뒤 다시 시도하거나 프롬프트 길이를 나눠 실행하세요.</td></tr><tr><td><code>SELECTOR_CHANGED</code></td><td>외부 웹 화면 구조 변경</td><td>설정/정보 패널의 [셀렉터 동기화] 버튼으로 최신 정적 설정(sd-selectors.json)을 내려받은 뒤 대상 탭을 새로고침하세요.</td></tr><tr><td><code>API_KEY_OR_QUOTA</code></td><td>API 키 오류 또는 할당량 초과</td><td>선택형 API 키를 쓰는 경우 키 오타·만료·할당량을 확인하거나, 구독 Gemini 웹 탭 모드로 전환해 이용하세요.</td></tr><tr><td><code>GENERIC</code></td><td>기타 일시적 오류</td><td>사이드패널을 닫았다 다시 열고 대상 웹 탭을 새로고침하세요. 지속되면 &#x27;비식별 진단 리포트 복사&#x27; 내용을 메일로 보내주세요.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout ok">
+    <strong>개인정보 보호 · 요금 정책 · 지원:</strong> 모든 데이터는 브라우저 로컬 저장소에만 보관되며 외부 개발자 서버로 전송되지 않습니다. 현재 오픈 기념으로 전 기능 무료(자동 결제 없음)이며, 문의는 <strong>seoungdo@gmail.com</strong>로 보내주세요.
+  </div>
+
+
+  <div class="doc-footer">
+    <span>Forge Suite 공식 사용설명서 · StoryForge v4.0.3</span>
+    <span>기준일: 2026-12-28 · seoungdo@gmail.com</span>
+  </div>
+</section>
+
+  <div class="box no-print" style="text-align:center;font-size:12.5px;">
+    <strong>다른 제품 사용설명서:</strong> <a href="canva-lite.html">Canva SD Lite</a> · <a href="miricanvas-sd.html">Miricanvas SD</a> · <a href="noteforge.html">NoteForge</a> · <a href="pageforge.html">PageForge</a> · <a href="bookforge.html">BookForge</a>
+  </div>
+</main>
+
+
+</body>
+</html>

@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forge Suite — 6종 통합 사용설명서</title>
+  <style>
+:root {
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --surface: #f8fafc;
+  --surface-2: #f1f5f9;
+  --white: #ffffff;
+  --brand: #2563eb;
+  --brand-soft: #eff6ff;
+  --ok: #059669;
+  --ok-soft: #ecfdf5;
+  --warn: #b45309;
+  --warn-soft: #fffbeb;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Segoe UI", -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--surface);
+  line-height: 1.62;
+  font-size: 14px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+a { color: #2563eb; text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; height: auto; display: block; }
+code {
+  font-family: Consolas, "Courier New", monospace;
+  background: #f1f5f9;
+  color: #1e293b;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+/* 상단 웹 내비게이션 (인쇄 시 숨김) */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  color: var(--ink);
+  font-size: 15px;
+}
+.brand-mark {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  display: inline-block;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 600;
+}
+.nav-links a { color: var(--ink-2); }
+.nav-links a.active { color: #2563eb; }
+.btn-print {
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-print:hover { background: var(--surface-2); }
+
+/* 본문 컨테이너 */
+.page-wrap {
+  max-width: 980px;
+  margin: 24px auto 60px;
+  padding: 0 18px;
+}
+.sheet {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 34px 38px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+}
+
+/* 사이드바 레이아웃 (통합 사용설명서 웹 열람용) */
+.layout-sidebar {
+  max-width: 1280px;
+  margin: 20px auto 60px;
+  padding: 0 18px;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.sidebar {
+  position: sticky;
+  top: 66px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  max-height: calc(100vh - 86px);
+  overflow-y: auto;
+}
+.sidebar-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 8px;
+}
+.search-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 12.5px;
+  margin-bottom: 12px;
+  font-family: inherit;
+}
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.toc-list li { margin-bottom: 4px; }
+.toc-list a {
+  display: block;
+  padding: 5px 8px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.toc-list a:hover {
+  background: var(--surface-2);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+/* 표지 */
+.cover {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 58%, #312e81 100%);
+  color: #f8fafc;
+  border: none;
+  padding: 46px 42px;
+  position: relative;
+  overflow: hidden;
+}
+.cover-kicker {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 12px;
+  font-weight: 700;
+  color: #e0e7ff;
+  margin-bottom: 14px;
+}
+.cover h1 {
+  margin: 0 0 12px;
+  font-size: 32px;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+}
+.cover p.lead {
+  margin: 0 0 24px;
+  font-size: 15px;
+  color: #cbd5e1;
+  max-width: 680px;
+}
+.cover-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+.cover-badge {
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(110, 231, 183, 0.4);
+  color: #a7f3d0;
+}
+.cover-badge.neutral {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #e2e8f0;
+}
+.cover-icons {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+.cover-icon-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 12px 8px;
+  text-align: center;
+}
+.cover-icon-card img {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  margin: 0 auto 7px;
+  background: #fff;
+}
+.cover-icon-card strong {
+  display: block;
+  font-size: 12px;
+  color: #fff;
+}
+.cover-icon-card span {
+  display: block;
+  font-size: 10.5px;
+  color: #cbd5e1;
+}
+.cover-meta {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+/* 제품 헤더 */
+.prod-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--accent, var(--brand));
+  margin-bottom: 18px;
+}
+.prod-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+  background: #fff;
+}
+.prod-head-main { flex: 1; min-width: 0; }
+.prod-kicker {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--accent, var(--brand));
+  letter-spacing: 0.03em;
+  margin-bottom: 2px;
+}
+.prod-head h2, .prod-head h1 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.prod-tagline {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+.prod-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pill-ver {
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.pill-ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border: 1px solid #a7f3d0;
+}
+.pill-warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border: 1px solid #fde68a;
+}
+
+/* 섹션 제목 */
+.sec-title {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 22px 0 10px;
+  letter-spacing: -0.015em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--accent, var(--brand));
+  color: #fff;
+}
+.sub-title {
+  font-size: 14px;
+  font-weight: 800;
+  margin: 14px 0 6px;
+  color: var(--ink);
+}
+
+/* 표 */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 14px;
+  font-size: 12.2px;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--surface-2);
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+tr:nth-child(even) td { background: #fbfdff; }
+
+/* 카드·그리드 */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 15px;
+  break-inside: avoid;
+}
+.box.accent-box {
+  background: var(--accent-soft, var(--brand-soft));
+  border-color: rgba(37, 99, 235, 0.22);
+}
+.box h4 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.clean-list {
+  margin: 4px 0 0;
+  padding-left: 17px;
+  font-size: 12.8px;
+  color: var(--ink-2);
+}
+.clean-list li { margin-bottom: 4px; }
+
+/* 스크린샷 */
+.shot-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.shot-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+figure.shot {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  break-inside: avoid;
+}
+figure.shot img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  border-bottom: 1px solid var(--line);
+}
+figure.shot figcaption {
+  padding: 7px 10px;
+  font-size: 11px;
+  color: var(--ink-2);
+  font-weight: 600;
+  line-height: 1.38;
+}
+
+/* 흐름 바 */
+.flow-bar {
+  background: var(--accent-soft, var(--brand-soft));
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent, var(--brand));
+  border-radius: 9px;
+  padding: 10px 14px;
+  font-size: 12.6px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 10px 0 14px;
+}
+
+/* 단계 카드 */
+.step-item {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent, var(--brand));
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 9px;
+  background: var(--white);
+  break-inside: avoid;
+}
+.step-item strong {
+  display: block;
+  font-size: 13px;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.step-item p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+/* OSMU 파이프라인 */
+.osmu-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.osmu-card {
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--c, #2563eb);
+  border-radius: 10px;
+  padding: 11px 10px;
+  background: var(--white);
+  break-inside: avoid;
+}
+.osmu-step {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--c, #2563eb);
+  margin-bottom: 3px;
+}
+.osmu-card strong {
+  display: block;
+  font-size: 12.8px;
+  margin-bottom: 4px;
+}
+.osmu-card p {
+  margin: 0;
+  font-size: 11.4px;
+  color: var(--ink-2);
+  line-height: 1.42;
+}
+
+/* 알림 박스 */
+.callout {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-left: 4px solid #0284c7;
+  border-radius: 10px;
+  padding: 12px 15px;
+  font-size: 12.5px;
+  color: #0c4a6e;
+  margin: 12px 0;
+  break-inside: avoid;
+}
+.callout.warn {
+  background: #fffbeb;
+  border-color: #fde68a;
+  border-left-color: #d97706;
+  color: #78350f;
+}
+.callout.ok {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  border-left-color: #059669;
+  color: #064e3b;
+}
+
+/* 매뉴얼 카드 그리드 (허브) */
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0 18px;
+}
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px;
+  background: var(--white);
+  color: var(--ink);
+  transition: border-color 0.15s ease;
+}
+.hub-card:hover {
+  border-color: #6366f1;
+  text-decoration: none;
+}
+.hub-card-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.hub-card-top img {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+}
+.hub-card strong { font-size: 13.5px; display: block; }
+.hub-card small { font-size: 11px; color: var(--muted); }
+.hub-card p { margin: 0; font-size: 11.8px; color: var(--ink-2); }
+
+/* 문서 푸터 */
+.doc-footer {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* 페이지 구분 (PDF 인쇄용) */
+.page-break { page-break-before: always; break-before: page; }
+.avoid-break { break-inside: avoid; page-break-inside: avoid; }
+.hidden-by-search { display: none !important; }
+
+/* 반응형 */
+@media (max-width: 900px) {
+  .layout-sidebar { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .cover-icons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .osmu-grid, .hub-grid, .shot-grid-3, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .sheet { padding: 20px 16px; }
+  .cover { padding: 28px 20px; }
+  .grid-2, .shot-grid-2, .shot-grid-3, .osmu-grid, .hub-grid, .grid-3 { grid-template-columns: 1fr; }
+  .prod-head { flex-wrap: wrap; }
+  .prod-badges { align-items: flex-start; flex-direction: row; }
+}
+
+/* A4 PDF 인쇄 최적화 */
+@page {
+  size: A4;
+  margin: 12mm 12mm 13mm 12mm;
+}
+@media print {
+  body { background: #fff; font-size: 10pt; line-height: 1.5; }
+  .topbar, .sidebar, .no-print { display: none !important; }
+  .page-wrap, .layout-sidebar {
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .sheet {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    margin: 0 0 8mm 0;
+  }
+  .cover {
+    border-radius: 10px;
+    padding: 36px 30px;
+    min-height: 245mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .cover-icons { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 7px !important; }
+  .cover-icon-card { padding: 10px 5px !important; }
+  .cover-icon-card img { width: 38px !important; height: 38px !important; }
+  .cover-icon-card strong { font-size: 9pt !important; }
+  .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 9px !important; }
+  .shot-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .shot-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+  a { color: inherit; text-decoration: none; }
+  .prod-head { margin-bottom: 12px; padding-bottom: 10px; }
+  .prod-icon { width: 48px; height: 48px; }
+  .prod-head h2, .prod-head h1 { font-size: 19pt; }
+  .sec-title { font-size: 13pt; margin: 14px 0 6px; }
+  table { font-size: 8.6pt; }
+  th, td { padding: 5px 7px; }
+  figure.shot figcaption { font-size: 8pt; padding: 5px 7px; }
+  .step-item { padding: 7px 11px; margin-bottom: 6px; }
+  .step-item p { font-size: 9pt; }
+  .box { padding: 9px 11px; }
+  .clean-list { font-size: 9pt; }
+  .osmu-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <a class="brand-link" href="../index.html"><span class="brand-mark"></span>Forge Suite</a>
+    <nav class="nav-links">
+      <a href="../index.html">공식 포털</a>
+      <a href="../catalog.html" class="">제품 카탈로그</a>
+      <a href="index.html" class="active">종합 사용설명서</a>
+      <a href="https://kang-sd.github.io/forge-suite/#support">지원 · FAQ</a>
+      <button type="button" class="btn-print" onclick="window.print()">PDF / 인쇄</button>
+    </nav>
+  </div>
+</header>
+
+<div class="layout-sidebar">
+  <aside class="sidebar no-print">
+    <p class="sidebar-title">매뉴얼 검색</p>
+    <input type="search" id="manual-search" class="search-input" placeholder="제품명, 기능, 오류 검색...">
+    <p class="sidebar-title">목차</p>
+    <ul class="toc-list">
+      <li><a href="#intro">표지 및 구성 안내</a></li><li><a href="#common-guide">공통 설치 · AI 연동 · 자가 복구</a></li><li><a href="#manual-canva-lite">01. Canva SD Lite (v2.7.2)</a></li><li><a href="#manual-miricanvas-sd">02. Miricanvas SD (v2.7.2)</a></li><li><a href="#manual-noteforge">03. NoteForge (v2.0.4)</a></li><li><a href="#manual-storyforge">04. StoryForge (v4.0.3)</a></li><li><a href="#manual-pageforge">05. PageForge (v0.2.0)</a></li><li><a href="#manual-bookforge">06. BookForge (v0.1.1)</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <section class="sheet cover" id="intro">
+      <div class="cover-kicker">2026 COMPLETE USER MANUAL · 6-IN-1 HANDBOOK</div>
+      <h1>Forge Suite<br>통합 사용설명서</h1>
+      <p class="lead">Canva SD Lite, Miricanvas SD, NoteForge, StoryForge, PageForge, BookForge 6종 확장프로그램의 설치부터 실제 UI 탭별 사용법, 다채널 연계, 오류 자가 복구까지 한 권에 담았습니다.</p>
+      <div class="cover-badges">
+        <span class="cover-badge">실제 UI 탭·버튼 기준 최신판</span>
+        <span class="cover-badge neutral">공통 자가 복구 매뉴얼 수록</span>
+        <span class="cover-badge neutral">A4 인쇄 최적화</span>
+      </div>
+      <div class="cover-icons"><div class="cover-icon-card">
+          <img src="../assets/icons/canva-lite.png" alt="Canva SD Lite">
+          <strong>Canva SD Lite</strong>
+          <span>v2.7.2</span>
+        </div>
+<div class="cover-icon-card">
+          <img src="../assets/icons/miricanvas-sd.png" alt="Miricanvas SD">
+          <strong>Miricanvas SD</strong>
+          <span>v2.7.2</span>
+        </div>
+<div class="cover-icon-card">
+          <img src="../assets/icons/noteforge.png" alt="NoteForge">
+          <strong>NoteForge</strong>
+          <span>v2.0.4</span>
+        </div>
+<div class="cover-icon-card">
+          <img src="../assets/icons/storyforge.png" alt="StoryForge">
+          <strong>StoryForge</strong>
+          <span>v4.0.3</span>
+        </div>
+<div class="cover-icon-card">
+          <img src="../assets/icons/pageforge.png" alt="PageForge">
+          <strong>PageForge</strong>
+          <span>v0.2.0</span>
+        </div>
+<div class="cover-icon-card">
+          <img src="../assets/icons/bookforge.png" alt="BookForge">
+          <strong>BookForge</strong>
+          <span>v0.1.1</span>
+        </div></div>
+      <div class="cover-meta">
+        <span>공식 포털: https://kang-sd.github.io/forge-suite/</span>
+        <span>기준일: 2026-12-28 · 문의: seoungdo@gmail.com</span>
+      </div>
+    </section>
+
+    <section class="sheet no-print">
+      <h2 class="sec-title" style="margin-top:0;"><span class="sec-num">HUB</span>개별 사용설명서 바로 열기</h2>
+      <div class="hub-grid"><a class="hub-card" href="canva-lite.html">
+          <div class="hub-card-top">
+            <img src="../assets/icons/canva-lite.png" alt="Canva SD Lite">
+            <div>
+              <strong>Canva SD Lite</strong>
+              <small>v2.7.2 · 슬라이드 · 그래픽 디자인</small>
+            </div>
+          </div>
+          <p>발표·카드뉴스·포스터를 빠르게 설계하는 Canva 작업 도우미</p>
+        </a>
+<a class="hub-card" href="miricanvas-sd.html">
+          <div class="hub-card-top">
+            <img src="../assets/icons/miricanvas-sd.png" alt="Miricanvas SD">
+            <div>
+              <strong>Miricanvas SD</strong>
+              <small>v2.7.2 · 슬라이드 · 에셋 추출</small>
+            </div>
+          </div>
+          <p>템플릿 검색·AI 기획·에셋 리퍼·텍스트 주입을 한곳에 담은 미리캔버스 도우미</p>
+        </a>
+<a class="hub-card" href="noteforge.html">
+          <div class="hub-card-top">
+            <img src="../assets/icons/noteforge.png" alt="NoteForge">
+            <div>
+              <strong>NoteForge</strong>
+              <small>v2.0.4 · 지식 분석 · 공문서 작성</small>
+            </div>
+          </div>
+          <p>NotebookLM 소스 분석·12대 스튜디오 제어·표준 공문서(HWPX/Word) 제작 툴킷</p>
+        </a>
+<a class="hub-card" href="storyforge.html">
+          <div class="hub-card-top">
+            <img src="../assets/icons/storyforge.png" alt="StoryForge">
+            <div>
+              <strong>StoryForge</strong>
+              <small>v4.0.3 · AI 영상 · 스토리 파이프라인</small>
+            </div>
+          </div>
+          <p>기획부터 Google Flow 이미지·Grok 영상·유튜브 SEO까지 5단계 순서 잠금 자동화</p>
+        </a>
+<a class="hub-card" href="pageforge.html">
+          <div class="hub-card-top">
+            <img src="../assets/icons/pageforge.png" alt="PageForge">
+            <div>
+              <strong>PageForge</strong>
+              <small>v0.2.0 · 상세페이지 · 멀티채널 마케팅</small>
+            </div>
+          </div>
+          <p>하나의 자료로 상세페이지·블로그·인스타·유튜브·배너 7대 채널을 완성하는 OSMU 스튜디오</p>
+        </a>
+<a class="hub-card" href="bookforge.html">
+          <div class="hub-card-top">
+            <img src="../assets/icons/bookforge.png" alt="BookForge">
+            <div>
+              <strong>BookForge</strong>
+              <small>v0.1.1 · 전자책 기획 · 조판 · 출판</small>
+            </div>
+          </div>
+          <p>자료 정리부터 목차·집필·6종 테마 EPUB/PDF/플립북 조판·목업까지 전자책 올인원</p>
+        </a></div>
+    </section>
+
+    <section class="sheet page-break" id="common-guide" data-searchable="설치 AI 엔진 Gemini NotebookLM 오류 복구 원격 셀렉터 개인정보 요금">
+      <h2 class="sec-title" style="margin-top:0;"><span class="sec-num">00</span>공통 설치 · AI 연동 · 자가 복구 가이드</h2>
+      
+<div class="grid-2">
+  <div class="box">
+    <h4>1. 설치 방법 (2가지)</h4>
+    <ul class="clean-list">
+      <li><strong>Chrome 웹스토어 설치 (권장):</strong> 공개된 4종(Canva SD Lite, Miricanvas SD, NoteForge, StoryForge)은 공식 스토어 링크에서 'Chrome에 추가' 버튼을 눌러 즉시 설치합니다.</li>
+      <li><strong>로컬 개발자 모드 로드:</strong> 심사 진행 중이거나 직접 배포본을 확인하려면 <code>chrome://extensions</code> → 우측 상단 <strong>개발자 모드</strong> 켜기 → <strong>압축해제된 확장 프로그램을 로드합니다</strong>로 해당 확장 원본 폴더를 선택합니다.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h4>2. AI 엔진 준비 (구독 웹 탭 우선)</h4>
+    <ul class="clean-list">
+      <li><strong>기본 방식 (무료 구독 웹 탭):</strong> Chrome에서 Google Gemini(<code>gemini.google.com</code>) 또는 NotebookLM(<code>notebooklm.google.com</code>)에 로그인해 두면 별도 API 과금 없이 바로 연동됩니다.</li>
+      <li><strong>선택 방식 (API 키):</strong> 원하시면 각 확장 설정 패널에 개인 Gemini API 키를 입력할 수 있습니다. 키는 사용자 브라우저 로컬 저장소에만 보관됩니다.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="grid-3" style="margin-top:12px;">
+  <div class="box">
+    <h4>간편 / 전문가 2단 모드</h4>
+    <p style="margin:0;font-size:12.2px;color:var(--ink-2);">기본값은 '간편 모드'로 고급 옵션이 깔끔하게 접혀 있습니다. 필요할 때 언제든 '전문가 모드'로 전환할 수 있습니다.</p>
+  </div>
+  <div class="box">
+    <h4>60초 빠른 시작 · 10초 예시 체험</h4>
+    <p style="margin:0;font-size:12.2px;color:var(--ink-2);">상단 안내 카드에서 샘플 데이터를 자동 입력하거나, API 호출 없이 완성 예시 모달을 미리 체험할 수 있습니다.</p>
+  </div>
+  <div class="box">
+    <h4>원격 셀렉터 동기화 (MV3 준수)</h4>
+    <p style="margin:0;font-size:12.2px;color:var(--ink-2);">외부 AI 웹 화면이 바뀌면 비실행 정적 JSON(<code>sd-selectors.json</code>)만 동기화해 신속히 호환성을 복구합니다.</p>
+  </div>
+</div>
+
+<h3 class="sub-title" style="margin-top:16px;">공통 6종 오류 자동 분류 및 원클릭 복구 표</h3>
+<table>
+  <thead>
+    <tr><th>오류 코드</th><th>증상</th><th>해결 방법</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>GEMINI_TAB</code></td><td>Gemini 탭을 찾을 수 없음</td><td>상단 &#x27;Gemini 탭 열기&#x27; 원클릭 복구 버튼으로 https://gemini.google.com/app 을 새 탭으로 열고 다시 실행하세요.</td></tr>
+<tr><td><code>LOGIN_REQUIRED</code></td><td>로그인 세션 필요 또는 만료</td><td>열린 Gemini/NotebookLM 탭에서 Google 계정 로그인 상태를 확인하고 페이지를 새로고침(F5)하세요.</td></tr>
+<tr><td><code>TIMEOUT</code></td><td>AI 응답 시간 초과</td><td>네트워크 지연 또는 긴 프롬프트가 원인일 수 있습니다. 응답 완료를 확인한 뒤 다시 시도하거나 프롬프트 길이를 나눠 실행하세요.</td></tr>
+<tr><td><code>SELECTOR_CHANGED</code></td><td>외부 웹 화면 구조 변경</td><td>설정/정보 패널의 [셀렉터 동기화] 버튼으로 최신 정적 설정(sd-selectors.json)을 내려받은 뒤 대상 탭을 새로고침하세요.</td></tr>
+<tr><td><code>API_KEY_OR_QUOTA</code></td><td>API 키 오류 또는 할당량 초과</td><td>선택형 API 키를 쓰는 경우 키 오타·만료·할당량을 확인하거나, 구독 Gemini 웹 탭 모드로 전환해 이용하세요.</td></tr>
+<tr><td><code>GENERIC</code></td><td>기타 일시적 오류</td><td>사이드패널을 닫았다 다시 열고 대상 웹 탭을 새로고침하세요. 지속되면 &#x27;비식별 진단 리포트 복사&#x27; 내용을 메일로 보내주세요.</td></tr>
+  </tbody>
+</table>
+
+<div class="callout ok">
+  <strong>개인정보 보호 및 요금 안내:</strong> Forge Suite 6종은 외부 개발자 서버로 개인정보, 원고, 문서, API 키를 수집·전송하지 않습니다. 모든 데이터는 사용자 브라우저의 <code>chrome.storage.local</code>에만 저장됩니다. 오픈 기념으로 현재 모든 기능을 무료로 제공하고 있으며, 향후 일부 고급 기능이 유료로 전환될 경우 사전에 안내드립니다(자동 결제 없음).
+</div>
+
+      <div class="doc-footer">
+        <span>Forge Suite 통합 사용설명서 · 공통 가이드</span>
+        <span>기준일: 2026-12-28</span>
+      </div>
+    </section>
+
+    
+<section class="sheet page-break" id="manual-canva-lite" style="--accent:#2563eb;--accent-soft:#eff6ff;" data-searchable="Canva SD Lite SlideGen 발표·카드뉴스·포스터를 빠르게 설계하는 Canva 작업 도우미">
+  <div class="prod-head">
+    <img class="prod-icon" src="../assets/icons/canva-lite.png" alt="Canva SD Lite icon">
+    <div class="prod-head-main">
+      <div class="prod-kicker">USER MANUAL 01 · 슬라이드 · 그래픽 디자인</div>
+      <h2>Canva SD Lite 사용설명서</h2>
+      <p class="prod-tagline">발표·카드뉴스·포스터를 빠르게 설계하는 Canva 작업 도우미</p>
+    </div>
+    <div class="prod-badges">
+      <span class="pill pill-ver">v2.7.2</span>
+      <a class="pill pill-ok" href="https://chromewebstore.google.com/detail/canva-sd-lite/jphbigfnkgommhpidkhipoehoibdefid" target="_blank" rel="noopener">웹스토어 공개 운영 →</a>
+    </div>
+  </div>
+
+  <h2 class="sec-title"><span class="sec-num">01</span>제품 개요 및 핵심 장점</h2>
+  <p style="margin:0 0 10px;font-size:13px;color:var(--ink-2);">Canva SD Lite(SlideGen)는 canva.com 작업 속도를 높여 주는 일반 공개판 사이드패널 도구입니다. 별도 계정·소속 제한 없이 누구나 무료로 설치해 템플릿 자동 검색, 18종 이상 포맷별 AI 기획안 작성, 웹 리소스 수집, 실시간 디자인 컨설팅까지 브라우저 안에서 진행할 수 있습니다.</p>
+  <div class="grid-2">
+    <div class="box accent-box">
+      <h4>핵심 장점</h4>
+      <ul class="clean-list"><li>키워드 입력만으로 Canva 템플릿 검색 화면으로 즉시 이동</li>
+<li>프레젠테이션·문서·카드뉴스·썸네일·포스터·리플렛 등 다양한 포맷별 AI 기획안 생성</li>
+<li>전체/영역 드래그 리소스 수집, 다른 웹페이지 탭 사진 추출, 선택 이미지 ZIP 다운로드</li>
+<li>CSS / Tailwind 색상·스타일 코드 원클릭 복사</li>
+<li>실시간 AI 채팅으로 색상 팔레트, 레이아웃, 카피라이팅 1:1 상담</li></ul>
+    </div>
+    <div class="box">
+      <h4>기본 정보</h4>
+      <ul class="clean-list">
+        <li><strong>스토어 이름:</strong> Canva SD Lite</li>
+        <li><strong>브랜드 / 버전:</strong> SlideGen · v2.7.2</li>
+        <li><strong>주 AI 엔진:</strong> 구독 Gemini 웹 탭 (선택형 API 키 지원)</li>
+        <li><strong>추천 대상:</strong> 강사, 마케터, 기획자, 학생, 소상공인</li>
+        <li><strong>개인정보처리방침:</strong> <a href="https://kang-sd.github.io/forge-suite/privacy/canva-lite.html">열기 →</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec-title"><span class="sec-num">02</span>설치 및 최초 60초 시작</h2>
+  <div class="grid-2">
+    <div class="box">
+      <h4>설치 방법</h4>
+      <ul class="clean-list">
+        <li>Chrome 웹스토어에서 <strong>Chrome에 추가</strong>를 눌러 설치합니다. (<a href="https://chromewebstore.google.com/detail/canva-sd-lite/jphbigfnkgommhpidkhipoehoibdefid" target="_blank" rel="noopener">스토어 열기 →</a>)</li>
+        <li>설치 후 우측 상단 퍼즐 아이콘에서 <strong>Canva SD Lite</strong>을 고정(Pin)해 두면 편리합니다.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>AI 엔진 준비 &amp; 빠른 시작</h4>
+      <ul class="clean-list">
+        <li>기본값은 구독 웹 탭 연동입니다. Chrome에서 Gemini 또는 NotebookLM에 로그인해 두세요.</li>
+        <li>첫 실행 시 <strong>간편 모드</strong>와 <strong>60초 빠른 시작 · 10초 예시 체험</strong>으로 흐름을 바로 익힐 수 있습니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec-title"><span class="sec-num">03</span>화면 구성 안내 (실제 UI 기준)</h2>
+  <div class="shot-grid-3">
+    <figure class="shot">
+      <img src="../assets/docs/canva-lite/01.jpg" alt="Canva SD Lite 사이드패널 기본 화면 — 템플릿 자동검색 및 리소스 수집 도구">
+      <figcaption>Canva SD Lite 사이드패널 기본 화면 — 템플릿 자동검색 및 리소스 수집 도구</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="../assets/docs/canva-lite/02.jpg" alt="Canva 스튜디오 — 포맷별 AI 기획안 생성 워크플로">
+      <figcaption>Canva 스튜디오 — 포맷별 AI 기획안 생성 워크플로</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="../assets/docs/canva-lite/03.jpg" alt="생성 결과·활용 화면 — 리소스 관리 및 디자인 컨설팅">
+      <figcaption>생성 결과·활용 화면 — 리소스 관리 및 디자인 컨설팅</figcaption>
+    </figure>
+  </div>
+  <table>
+    <thead><tr><th>메뉴 / 탭 이름</th><th>주요 기능</th></tr></thead>
+    <tbody><tr><th style='width:24%;'>템플릿 자동검색</th><td>Canva 열기, Canva 템플릿 이동, Canva AI 이동 버튼과 키워드 검색으로 원하는 템플릿 화면에 즉시 접근합니다. 리소스 수집(전체 수집, 영역 드래그 수집, 생성 결과 자동 수집, 다른 웹페이지 탭 사진 추출)과 ZIP 다운로드, CSS/Tailwind 복사를 제공합니다.</td></tr>
+<tr><th style='width:24%;'>Canva 스튜디오</th><td>프레젠테이션, 문서/기획서, 인스타 카드뉴스, 썸네일/배너, 포스터/인쇄물, 로고/브랜딩, 뉴스레터, 보도자료, 인포그래픽, 이력서/포트폴리오, 가정통신문/서한, 리플렛(접지), 브로슈어(소책자), 디지털 명함, 현수막, 세로배너, 플래너, 웹팝업(공지), 보고서(9종) 포맷별 AI 기획안을 생성합니다. 견본 불러오기와 양식 다운로드도 지원합니다.</td></tr>
+<tr><th style='width:24%;'>이미지-동영상제작</th><td>기획안과 연동해 이미지·동영상 제작용 프롬프트를 준비하고 생성 작업 흐름으로 연결합니다.</td></tr>
+<tr><th style='width:24%;'>AI 채팅</th><td>현재 디자인 작업에 대한 레이아웃, 배색, 문구 다듬기를 실시간으로 질문하고 추천받습니다.</td></tr>
+<tr><th style='width:24%;'>설정 및 가이드</th><td>간편/전문가 모드 전환, 선택형 Gemini API 키 저장, 60초 빠른 시작 가이드, 원격 셀렉터 동기화, 비식별 진단 리포트 복사를 제공합니다.</td></tr></tbody>
+  </table>
+
+  <h2 class="sec-title"><span class="sec-num">04</span>단계별 실전 사용법</h2>
+  <div class="flow-bar">워크플로 요약: 키워드 입력 → Canva 스튜디오 기획안 생성 → 템플릿 검색 및 리소스 수집</div>
+  <div class="step-item"><strong>1단계 · 작업 환경 열기</strong><p>크롬 툴바에서 Canva SD Lite 아이콘을 눌러 사이드패널을 엽니다. 상단 &#x27;Canva 열기&#x27; 또는 &#x27;Canva 템플릿 이동&#x27; 버튼으로 canva.com 탭을 준비합니다.</p></div>
+<div class="step-item"><strong>2단계 · 포맷 선택 및 기획안 생성</strong><p>&#x27;Canva 스튜디오&#x27; 탭에서 제작할 포맷(예: 프레젠테이션, 인스타 카드뉴스, 포스터/인쇄물)을 선택합니다. 처음에는 &#x27;견본 불러오기&#x27; 버튼으로 입력 형식을 확인한 뒤, 주제와 대상 독자를 입력해 AI 기획안을 생성합니다.</p></div>
+<div class="step-item"><strong>3단계 · 템플릿 자동검색으로 후보 찾기</strong><p>기획안에서 제안된 추천 키워드를 복사하거나 &#x27;템플릿 자동검색&#x27; 탭에 입력해 &#x27;검색&#x27;을 누르면 Canva 템플릿 목록으로 바로 이동합니다.</p></div>
+<div class="step-item"><strong>4단계 · 디자인 리소스 수집 및 정리</strong><p>참고할 웹페이지나 생성 화면에서 &#x27;전체 리소스 수집&#x27;, &#x27;영역 드래그 수집&#x27;, &#x27;열려있는 다른 웹페이지 탭 사진 추출&#x27;을 실행합니다. 필요한 이미지를 체크한 뒤 &#x27;선택된 이미지 ZIP 다운로드&#x27;로 저장하고, 필요하면 &#x27;CSS 복사&#x27; 또는 &#x27;Tailwind 복사&#x27;로 배색 정보를 가져옵니다.</p></div>
+<div class="step-item"><strong>5단계 · AI 채팅으로 마무리 점검</strong><p>&#x27;AI 채팅&#x27; 탭에서 제목 가독성, 색상 조합, 발표 흐름을 점검하며 최종 디자인을 완성합니다.</p></div>
+
+  <h2 class="sec-title"><span class="sec-num">05</span>다른 Forge 확장과의 연계 팁</h2>
+  <div class="box">
+    <ul class="clean-list"><li>NoteForge로 정리한 보고서 요약을 Canva 스튜디오 프레젠테이션 기획안의 기초 자료로 활용하면 발표 제작 시간이 크게 단축됩니다.</li>
+<li>PageForge에서 제작한 상세페이지 문구와 브랜드 컬러를 Canva 카드뉴스·배너로 확장해 일관된 디자인 톤을 유지할 수 있습니다.</li>
+<li>StoryForge에서 기획한 영상 시나리오의 핵심 장면 이미지를 썸네일/포스터 기획안과 함께 조합할 수 있습니다.</li></ul>
+  </div>
+  <div class="callout">v2.7.2 일반 공개판부터 과거 특정 기관 계정 제한과 identity 권한이 모두 제거되어, 개인 Gmail·회사 계정·학생 계정 등 누구나 제한 없이 이용할 수 있습니다.</div>
+
+  
+
+  <div class="doc-footer">
+    <span>Forge Suite 공식 사용설명서 · Canva SD Lite v2.7.2</span>
+    <span>기준일: 2026-12-28 · seoungdo@gmail.com</span>
+  </div>
+</section>
+
+
+<section class="sheet page-break" id="manual-miricanvas-sd" style="--accent:#0ea5e9;--accent-soft:#f0f9ff;" data-searchable="Miricanvas SD AssetForge 템플릿 검색·AI 기획·에셋 리퍼·텍스트 주입을 한곳에 담은 미리캔버스 도우미">
+  <div class="prod-head">
+    <img class="prod-icon" src="../assets/icons/miricanvas-sd.png" alt="Miricanvas SD icon">
+    <div class="prod-head-main">
+      <div class="prod-kicker">USER MANUAL 02 · 슬라이드 · 에셋 추출</div>
+      <h2>Miricanvas SD 사용설명서</h2>
+      <p class="prod-tagline">템플릿 검색·AI 기획·에셋 리퍼·텍스트 주입을 한곳에 담은 미리캔버스 도우미</p>
+    </div>
+    <div class="prod-badges">
+      <span class="pill pill-ver">v2.7.2</span>
+      <a class="pill pill-ok" href="https://chromewebstore.google.com/detail/miricanvas-sd/faacpoljjbalmiennhdjpgakikacikbb" target="_blank" rel="noopener">웹스토어 공개 운영 →</a>
+    </div>
+  </div>
+
+  <h2 class="sec-title"><span class="sec-num">01</span>제품 개요 및 핵심 장점</h2>
+  <p style="margin:0 0 10px;font-size:13px;color:var(--ink-2);">Miricanvas SD(AssetForge)는 miricanvas.com 디자인 작업을 가속하는 일반 공개판 사이드패널 도구입니다. 소속 제한 없이 누구나 사용할 수 있으며, 템플릿 자동 검색, 포맷별 AI 기획안 생성, 이미지·색상·폰트를 한 번에 모으는 에셋 리퍼, 준비된 문구를 작업 화면에 반영하는 슬라이드 텍스트 주입을 제공합니다.</p>
+  <div class="grid-2">
+    <div class="box accent-box">
+      <h4>핵심 장점</h4>
+      <ul class="clean-list"><li>키워드 입력으로 미리캔버스 템플릿 검색 화면 즉시 이동</li>
+<li>에셋 리퍼: 전체 수집·영역 드래그 수집·자동 수집·다른 탭 사진 추출 및 ZIP 저장</li>
+<li>CSS / Tailwind 색상·폰트 스타일 코드 원클릭 복사</li>
+<li>18종 이상 포맷 + 9종 보고서 양식 대응 미리캔버스 스튜디오 AI 기획안</li>
+<li>PageForge 등에서 전달받은 기획 문구를 슬라이드에 빠르게 주입</li></ul>
+    </div>
+    <div class="box">
+      <h4>기본 정보</h4>
+      <ul class="clean-list">
+        <li><strong>스토어 이름:</strong> Miricanvas SD</li>
+        <li><strong>브랜드 / 버전:</strong> AssetForge · v2.7.2</li>
+        <li><strong>주 AI 엔진:</strong> 구독 Gemini 웹 탭 (선택형 API 키 지원)</li>
+        <li><strong>추천 대상:</strong> 교육자, 콘텐츠 제작자, 홍보 담당자, 디자이너</li>
+        <li><strong>개인정보처리방침:</strong> <a href="https://kang-sd.github.io/forge-suite/privacy/miricanvas-sd.html">열기 →</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec-title"><span class="sec-num">02</span>설치 및 최초 60초 시작</h2>
+  <div class="grid-2">
+    <div class="box">
+      <h4>설치 방법</h4>
+      <ul class="clean-list">
+        <li>Chrome 웹스토어에서 <strong>Chrome에 추가</strong>를 눌러 설치합니다. (<a href="https://chromewebstore.google.com/detail/miricanvas-sd/faacpoljjbalmiennhdjpgakikacikbb" target="_blank" rel="noopener">스토어 열기 →</a>)</li>
+        <li>설치 후 우측 상단 퍼즐 아이콘에서 <strong>Miricanvas SD</strong>을 고정(Pin)해 두면 편리합니다.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>AI 엔진 준비 &amp; 빠른 시작</h4>
+      <ul class="clean-list">
+        <li>기본값은 구독 웹 탭 연동입니다. Chrome에서 Gemini 또는 NotebookLM에 로그인해 두세요.</li>
+        <li>첫 실행 시 <strong>간편 모드</strong>와 <strong>60초 빠른 시작 · 10초 예시 체험</strong>으로 흐름을 바로 익힐 수 있습니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec-title"><span class="sec-num">03</span>화면 구성 안내 (실제 UI 기준)</h2>
+  <div class="shot-grid-3">
+    <figure class="shot">
+      <img src="../assets/docs/miricanvas-sd/01.jpg" alt="Miricanvas SD 사이드패널 — 템플릿 검색 및 에셋 리퍼 도구">
+      <figcaption>Miricanvas SD 사이드패널 — 템플릿 검색 및 에셋 리퍼 도구</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="../assets/docs/miricanvas-sd/02.jpg" alt="미리캔버스 스튜디오 — 포맷별 AI 기획안 작성 화면">
+      <figcaption>미리캔버스 스튜디오 — 포맷별 AI 기획안 작성 화면</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="../assets/docs/miricanvas-sd/03.jpg" alt="리소스 수집·결과 확인 — 이미지 ZIP 및 스타일 코드 추출">
+      <figcaption>리소스 수집·결과 확인 — 이미지 ZIP 및 스타일 코드 추출</figcaption>
+    </figure>
+  </div>
+  <table>
+    <thead><tr><th>메뉴 / 탭 이름</th><th>주요 기능</th></tr></thead>
+    <tbody><tr><th style='width:24%;'>템플릿 자동 검색</th><td>미리캔버스 열기, 템플릿 이동, miricle AI 이동 버튼과 키워드 검색을 제공합니다. 에셋 리퍼 도구(전체 리소스 수집, 영역 드래그 수집, 생성 결과 자동 수집, 열려있는 다른 웹페이지 탭 사진 추출, ZIP 다운로드, CSS/Tailwind 복사)를 바로 실행할 수 있습니다.</td></tr>
+<tr><th style='width:24%;'>미리캔버스 스튜디오</th><td>프레젠테이션, 문서/기획서, 인스타 카드뉴스, 썸네일/배너, 포스터/인쇄물, 로고/브랜딩, 뉴스레터, 보도자료, 인포그래픽, 이력서/포트폴리오, 가정통신문/서한, 리플렛(접지), 브로슈어(소책자), 디지털 명함, 현수막, 세로배너, 플래너, 웹팝업(공지), 보고서(9종) 기획안을 작성하고 해당 페이지로 바로 이동합니다.</td></tr>
+<tr><th style='width:24%;'>이미지-동영상제작</th><td>디자인에 활용할 이미지와 짧은 영상 제작 프롬프트를 준비하고 작업 화면과 연계합니다.</td></tr>
+<tr><th style='width:24%;'>AI 채팅</th><td>미리캔버스 레이아웃 배치, 문구 요약, 브랜드 색상 추천 등을 실시간으로 상담합니다.</td></tr>
+<tr><th style='width:24%;'>AI 설정 및 가이드</th><td>간편/전문가 모드 전환, 선택형 API 키 관리, 빠른 시작 가이드, 원격 셀렉터 동기화, 비식별 진단 리포트를 제공합니다.</td></tr></tbody>
+  </table>
+
+  <h2 class="sec-title"><span class="sec-num">04</span>단계별 실전 사용법</h2>
+  <div class="flow-bar">워크플로 요약: 에셋 리퍼 수집 → 미리캔버스 스튜디오 기획 → 슬라이드 텍스트 자동 주입</div>
+  <div class="step-item"><strong>1단계 · 미리캔버스 화면 연결</strong><p>사이드패널을 열고 &#x27;미리캔버스 열기&#x27; 또는 &#x27;템플릿 이동&#x27; 버튼을 눌러 miricanvas.com 작업 탭을 활성화합니다.</p></div>
+<div class="step-item"><strong>2단계 · 포맷 선택 및 기획안 작성</strong><p>&#x27;미리캔버스 스튜디오&#x27; 탭에서 원하는 포맷을 고른 뒤 주제를 입력해 슬라이드별 구성과 카피를 생성합니다. 처음이라면 &#x27;견본 불러오기&#x27;로 흐름을 빠르게 체험할 수 있습니다.</p></div>
+<div class="step-item"><strong>3단계 · 템플릿 검색과 이동</strong><p>&#x27;템플릿 자동 검색&#x27;에서 키워드를 입력해 &#x27;검색&#x27;하거나 스튜디오의 &#x27;해당 페이지로 이동&#x27; 버튼으로 디자인 캔버스에 진입합니다.</p></div>
+<div class="step-item"><strong>4단계 · 에셋 리퍼로 자료 확보</strong><p>전체 리소스 수집 또는 영역 드래그 수집으로 필요한 이미지·색상·폰트 정보를 모아 &#x27;선택된 이미지 ZIP 다운로드&#x27;로 저장합니다. 웹 스타일 재사용 시 &#x27;CSS 복사&#x27; 또는 &#x27;Tailwind 복사&#x27;를 누릅니다.</p></div>
+<div class="step-item"><strong>5단계 · 텍스트 주입 및 최종 다듬기</strong><p>준비된 슬라이드 문구를 작업 화면에 주입하고 &#x27;AI 채팅&#x27;으로 헤드라인 강조와 가독성을 점검해 마무리합니다.</p></div>
+
+  <h2 class="sec-title"><span class="sec-num">05</span>다른 Forge 확장과의 연계 팁</h2>
+  <div class="box">
+    <ul class="clean-list"><li>PageForge 편집기의 &#x27;미리캔버스 슬라이드로 전송&#x27; 버튼으로 만든 홍보 데이터를 Miricanvas SD로 바로 이어받아 슬라이드화할 수 있습니다.</li>
+<li>NoteForge의 지식 분석 요약본을 미리캔버스 스튜디오에 붙여넣으면 보고서형 발표자료 구성이 매우 빠릅니다.</li>
+<li>Canva SD Lite와 유사한 UI 구조를 공유하므로 한쪽을 익히면 다른 플랫폼에서도 즉시 동일 워크플로를 활용할 수 있습니다.</li></ul>
+  </div>
+  <div class="callout">v2.7.2 일반 공개판은 과거 특정 기관 제한과 identity 권한을 제거해 모든 사용자가 자유롭게 이용할 수 있습니다. 외부 웹 에셋 추출 시에는 반드시 저작권과 이용 허락 범위를 확인하세요.</div>
+
+  
+
+  <div class="doc-footer">
+    <span>Forge Suite 공식 사용설명서 · Miricanvas SD v2.7.2</span>
+    <span>기준일: 2026-12-28 · seoungdo@gmail.com</span>
+  </div>
+</section>
+
+
+<section class="sheet page-break" id="manual-noteforge" style="--accent:#059669;--accent-soft:#ecfdf5;" data-searchable="NoteForge NoteForge NotebookLM 소스 분석·12대 스튜디오 제어·표준 공문서(HWPX/Word) 제작 툴킷">
+  <div class="prod-head">
+    <img class="prod-icon" src="../assets/icons/noteforge.png" alt="NoteForge icon">
+    <div class="prod-head-main">
+      <div class="prod-kicker">USER MANUAL 03 · 지식 분석 · 공문서 작성</div>
+      <h2>NoteForge 사용설명서</h2>
+      <p class="prod-tagline">NotebookLM 소스 분석·12대 스튜디오 제어·표준 공문서(HWPX/Word) 제작 툴킷</p>
+    </div>
+    <div class="prod-badges">
+      <span class="pill pill-ver">v2.0.4</span>
+      <a class="pill pill-ok" href="https://chromewebstore.google.com/detail/bkenfeglbiaglpjgdmoccjgeihbpknhd" target="_blank" rel="noopener">웹스토어 공개 운영 →</a>
+    </div>
+  </div>
+
+  <h2 class="sec-title"><span class="sec-num">01</span>제품 개요 및 핵심 장점</h2>
+  <p style="margin:0 0 10px;font-size:13px;color:var(--ink-2);">NoteForge(노트포지)는 Google NotebookLM을 기반으로 방대한 자료를 분석하고 관공서·기업 표준 규격의 HWPX(한글) 및 Word(.docx) 문서를 브라우저 안에서 바로 생성하는 지식 분석·공문서 스튜디오입니다. 중복 클릭 방지 등 4대 안전 가드와 1초 헬스체크·원클릭 세션 복구 기능을 탑재해 실무 안정성을 높였습니다.</p>
+  <div class="grid-2">
+    <div class="box accent-box">
+      <h4>핵심 장점</h4>
+      <ul class="clean-list"><li>NotebookLM 12대 스튜디오 도구(AI 비디오 오버뷰, PPT, 인포그래픽, 마인드맵, 보고서, 플래시카드, 데이터 표 등) 원클릭 연계</li>
+<li>중복 클릭 방지·창 이미 열림 감지·오클릭 차단 등 4대 안전 가드 적용</li>
+<li>공문서 표준 위계(Ⅰ. → 1. → □ → ○ → - → ※) 자동 서식화</li>
+<li>외부 서버 전송 없는 로컬 HWPX(한글)·Word(.docx) 문서 직접 생성</li>
+<li>1초 헬스체크 &amp; 원클릭 세션 재동기화 자동 복구 엔진</li></ul>
+    </div>
+    <div class="box">
+      <h4>기본 정보</h4>
+      <ul class="clean-list">
+        <li><strong>스토어 이름:</strong> NoteForge - AI 지식 분석 및 공문서 스튜디오</li>
+        <li><strong>브랜드 / 버전:</strong> NoteForge · v2.0.4</li>
+        <li><strong>주 AI 엔진:</strong> Google NotebookLM (+ 구독 Gemini 보조 연동)</li>
+        <li><strong>추천 대상:</strong> 공직자, 연구자, 교사, 기획·행정 실무자, 대학원생</li>
+        <li><strong>개인정보처리방침:</strong> <a href="https://kang-sd.github.io/forge-suite/privacy/noteforge.html">열기 →</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec-title"><span class="sec-num">02</span>설치 및 최초 60초 시작</h2>
+  <div class="grid-2">
+    <div class="box">
+      <h4>설치 방법</h4>
+      <ul class="clean-list">
+        <li>Chrome 웹스토어에서 <strong>Chrome에 추가</strong>를 눌러 설치합니다. (<a href="https://chromewebstore.google.com/detail/bkenfeglbiaglpjgdmoccjgeihbpknhd" target="_blank" rel="noopener">스토어 열기 →</a>)</li>
+        <li>설치 후 우측 상단 퍼즐 아이콘에서 <strong>NoteForge</strong>을 고정(Pin)해 두면 편리합니다.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>AI 엔진 준비 &amp; 빠른 시작</h4>
+      <ul class="clean-list">
+        <li>기본값은 구독 웹 탭 연동입니다. Chrome에서 Gemini 또는 NotebookLM에 로그인해 두세요.</li>
+        <li>첫 실행 시 <strong>간편 모드</strong>와 <strong>60초 빠른 시작 · 10초 예시 체험</strong>으로 흐름을 바로 익힐 수 있습니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec-title"><span class="sec-num">03</span>화면 구성 안내 (실제 UI 기준)</h2>
+  <div class="shot-grid-3">
+    <figure class="shot">
+      <img src="../assets/docs/noteforge/01.jpg" alt="NoteForge 스마트 소스 수집 및 12대 스튜디오 제어">
+      <figcaption>NoteForge 스마트 소스 수집 및 12대 스튜디오 제어</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="../assets/docs/noteforge/02.jpg" alt="12대 AI 스튜디오 &amp; HWPX/Word 공문서 빌더">
+      <figcaption>12대 AI 스튜디오 &amp; HWPX/Word 공문서 빌더</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="../assets/docs/noteforge/03.jpg" alt="지식 분석·채팅 및 공문서 HWPX/Word 출력 흐름">
+      <figcaption>지식 분석·채팅 및 공문서 HWPX/Word 출력 흐름</figcaption>
+    </figure>
+  </div>
+  <table>
+    <thead><tr><th>메뉴 / 탭 이름</th><th>주요 기능</th></tr></thead>
+    <tbody><tr><th style='width:24%;'>소스</th><td>새 노트 생성(+ 새 노트)과 현재 열려 있는 NotebookLM 노트북의 소스 목록을 확인·관리하고 분석용 자료를 준비합니다.</td></tr>
+<tr><th style='width:24%;'>이미지 스캔</th><td>영역 드래그 수집으로 참고 이미지를 모아 이미지 ZIP 다운로드 또는 &#x27;NLM 소스로 추가 (PDF 이미지)&#x27;로 NotebookLM 소스에 바로 투입합니다. CSS/Tailwind 복사, 전체선택/선택삭제를 지원합니다.</td></tr>
+<tr><th style='width:24%;'>스튜디오</th><td>AI 비디오 오버뷰, PPT 만들기, 홍보/디자인 기획, 인포그래픽, 마인드맵 기획(5종 구조), 보고서 생성, 플래시카드, 데이터 표 등 스튜디오 도구와 연계합니다. &#x27;NLM 소스 분석 추천&#x27;, &#x27;선택한 마스터 프롬프트 소스로 저장&#x27;, &#x27;NLM AI로 생성&#x27;, &#x27;1초 헬스체크&#x27;, &#x27;원클릭 자동 복구 실행(세션 재동기화)&#x27; 버튼이 모여 있습니다.</td></tr>
+<tr><th style='width:24%;'>채팅</th><td>현재 노트북과 대화하며 맞춤형 프롬프트를 미리보기·전송·복사하고, 생성 결과를 다음 단계(스마트 체이닝)로 이어갑니다.</td></tr>
+<tr><th style='width:24%;'>정보</th><td>간편/전문가 모드, 다크모드, 60초 빠른 시작, 단축키 안내(Ctrl+Shift+D 다크모드, Ctrl+Shift+S 스크래치패드, Ctrl+Shift+F 크로스 검색), 원격 셀렉터 동기화, 진단 리포트 복사를 제공합니다.</td></tr></tbody>
+  </table>
+
+  <h2 class="sec-title"><span class="sec-num">04</span>단계별 실전 사용법</h2>
+  <div class="flow-bar">워크플로 요약: 소스 수집 → 12대 스튜디오 분석(4대 안전 가드) → HWPX/Word 표준 보고서 저장</div>
+  <div class="step-item"><strong>1단계 · NotebookLM 연결 및 1초 헬스체크</strong><p>notebooklm.google.com을 열고 NoteForge 사이드패널을 실행합니다. 처음 사용하거나 응답이 느릴 때는 &#x27;스튜디오&#x27; 탭의 &#x27;1초 헬스체크&#x27;로 탭·세션·소스 상태를 점검합니다.</p></div>
+<div class="step-item"><strong>2단계 · 소스 및 이미지 자료 추가</strong><p>&#x27;소스&#x27; 탭에서 새 노트를 만들거나 기존 노트북을 선택합니다. 시각 자료가 필요하면 &#x27;이미지 스캔&#x27; 탭의 &#x27;영역 드래그 수집&#x27; 후 &#x27;NLM 소스로 추가 (PDF 이미지)&#x27;를 눌러 바로 소스에 편입합니다.</p></div>
+<div class="step-item"><strong>3단계 · 스튜디오 도구 선택 및 프롬프트 적용</strong><p>&#x27;스튜디오&#x27; 탭에서 &#x27;NLM 소스 분석 추천&#x27;을 누르거나 원하는 도구(예: 보고서 생성, PPT 만들기, 마인드맵 기획, 데이터 표)를 선택합니다. &#x27;프롬프트 미리보기&#x27;로 내용을 확인한 뒤 &#x27;NLM AI로 생성&#x27; 또는 &#x27;채팅에 전송&#x27;을 실행합니다.</p></div>
+<div class="step-item"><strong>4단계 · 공문서 표준 형식(HWPX/Word) 출력</strong><p>분석·보고서 결과가 완성되면 브라우저 내 로컬 변환 엔진으로 공문서 표준 위계(Ⅰ. → 1. → □ → ○ → - → ※)와 표 서식이 적용된 HWPX(한글) 또는 Word(.docx) 파일로 저장합니다.</p></div>
+<div class="step-item"><strong>5단계 · 세션 오류 시 원클릭 자동 복구</strong><p>장시간 작업 후 세션이 만료되면 &#x27;원클릭 자동 복구 실행 (세션 재동기화)&#x27; 버튼을 눌러 작업을 끊김 없이 재개합니다.</p></div>
+
+  <h2 class="sec-title"><span class="sec-num">05</span>다른 Forge 확장과의 연계 팁</h2>
+  <div class="box">
+    <ul class="clean-list"><li>NoteForge에서 추출한 핵심 기획·요약 데이터를 PageForge에 입력하면 상세페이지·카드뉴스·블로그 글을 즉시 생산할 수 있습니다.</li>
+<li>NoteForge에서 완성한 구조화 자료를 BookForge 1단계 &#x27;팩트 자료&#x27;에 넣으면 전자책 목차와 원고의 신뢰도가 크게 올라갑니다.</li>
+<li>발표용 개요는 Canva SD Lite 또는 Miricanvas SD로 넘겨 시각 슬라이드로 바로 제작할 수 있습니다.</li></ul>
+  </div>
+  <div class="callout">단축키 지원: Ctrl+Shift+D(다크모드 토글), Ctrl+Shift+S(스크래치패드 토글), Ctrl+Shift+F(크로스 검색 포커스). 모든 HWPX/DOCX 파일 변환은 사용자 PC 브라우저 메모리 안에서만 처리됩니다.</div>
+
+  
+
+  <div class="doc-footer">
+    <span>Forge Suite 공식 사용설명서 · NoteForge v2.0.4</span>
+    <span>기준일: 2026-12-28 · seoungdo@gmail.com</span>
+  </div>
+</section>
+
+
+<section class="sheet page-break" id="manual-storyforge" style="--accent:#7c3aed;--accent-soft:#f5f3ff;" data-searchable="StoryForge StoryForge 기획부터 Google Flow 이미지·Grok 영상·유튜브 SEO까지 5단계 순서 잠금 자동화">
+  <div class="prod-head">
+    <img class="prod-icon" src="../assets/icons/storyforge.png" alt="StoryForge icon">
+    <div class="prod-head-main">
+      <div class="prod-kicker">USER MANUAL 04 · AI 영상 · 스토리 파이프라인</div>
+      <h2>StoryForge 사용설명서</h2>
+      <p class="prod-tagline">기획부터 Google Flow 이미지·Grok 영상·유튜브 SEO까지 5단계 순서 잠금 자동화</p>
+    </div>
+    <div class="prod-badges">
+      <span class="pill pill-ver">v4.0.3</span>
+      <a class="pill pill-ok" href="https://chromewebstore.google.com/detail/storyforge/kkikfhoedfghipnklamfkjchlphmkafn" target="_blank" rel="noopener">웹스토어 공개 운영 →</a>
+    </div>
+  </div>
+
+  <h2 class="sec-title"><span class="sec-num">01</span>제품 개요 및 핵심 장점</h2>
+  <p style="margin:0 0 10px;font-size:13px;color:var(--ink-2);">StoryForge(스토리포지)는 AI 영상 제작의 전 과정을 &#x27;5단계 순서 잠금(AutoFlow)&#x27;으로 안정화한 크리에이터 전용 스튜디오입니다. 15종 영상 장르 프리셋과 시나리오 빌더로 기획안을 만든 뒤, 캐릭터 일관성 유지 레퍼런스 생성부터 Google Flow 장면 이미지, Grok 영상 클립 렌더링, 유튜브 썸네일·SEO 메타데이터까지 한 번에 연결합니다.</p>
+  <div class="grid-2">
+    <div class="box accent-box">
+      <h4>핵심 장점</h4>
+      <ul class="clean-list"><li>15종 영상 장르 프리셋과 톤/무드, 씬 수, 종횡비(9:16, 16:9, 1:1, 4:3) 정밀 설정</li>
+<li>PDF/TXT 기사·보고서 첨부 → Gemini 원문 분석 및 추천 시나리오 생성</li>
+<li>실사/PSA, 픽사3D, 수묵담채(역사), 클레이ASMR, SF/판타지 등 화풍 선택</li>
+<li>5단계 순서 잠금(AutoFlow)으로 단계 누락 없이 캐릭터·장면·영상·배포 패키지 완주</li>
+<li>계정 보호 속도 가이드 및 비식별 진단·원격 셀렉터 동기화 탑재</li></ul>
+    </div>
+    <div class="box">
+      <h4>기본 정보</h4>
+      <ul class="clean-list">
+        <li><strong>스토어 이름:</strong> StoryForge</li>
+        <li><strong>브랜드 / 버전:</strong> StoryForge · v4.0.3</li>
+        <li><strong>주 AI 엔진:</strong> 구독 Gemini 웹 탭 + Google Flow + Grok</li>
+        <li><strong>추천 대상:</strong> 유튜버, 숏폼 크리에이터, 홍보 영상 제작자, 교육 콘텐츠 개발자</li>
+        <li><strong>개인정보처리방침:</strong> <a href="https://kang-sd.github.io/forge-suite/privacy/storyforge.html">열기 →</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec-title"><span class="sec-num">02</span>설치 및 최초 60초 시작</h2>
+  <div class="grid-2">
+    <div class="box">
+      <h4>설치 방법</h4>
+      <ul class="clean-list">
+        <li>Chrome 웹스토어에서 <strong>Chrome에 추가</strong>를 눌러 설치합니다. (<a href="https://chromewebstore.google.com/detail/storyforge/kkikfhoedfghipnklamfkjchlphmkafn" target="_blank" rel="noopener">스토어 열기 →</a>)</li>
+        <li>설치 후 우측 상단 퍼즐 아이콘에서 <strong>StoryForge</strong>을 고정(Pin)해 두면 편리합니다.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>AI 엔진 준비 &amp; 빠른 시작</h4>
+      <ul class="clean-list">
+        <li>기본값은 구독 웹 탭 연동입니다. Chrome에서 Gemini 또는 NotebookLM에 로그인해 두세요.</li>
+        <li>첫 실행 시 <strong>간편 모드</strong>와 <strong>60초 빠른 시작 · 10초 예시 체험</strong>으로 흐름을 바로 익힐 수 있습니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec-title"><span class="sec-num">03</span>화면 구성 안내 (실제 UI 기준)</h2>
+  <div class="shot-grid-3">
+    <figure class="shot">
+      <img src="../assets/docs/storyforge/01.jpg" alt="스토리 &amp; 이미지 빌더 · 5단계 자동화 (AutoFlow)">
+      <figcaption>스토리 &amp; 이미지 빌더 · 5단계 자동화 (AutoFlow)</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="../assets/docs/storyforge/02.jpg" alt="스토리 &amp; 이미지 프롬프트 빌더 세부 설정">
+      <figcaption>스토리 &amp; 이미지 프롬프트 빌더 세부 설정</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="../assets/docs/storyforge/03.jpg" alt="생성 결과·배포 패키지 — 유튜브 썸네일 및 SEO 메타데이터">
+      <figcaption>생성 결과·배포 패키지 — 유튜브 썸네일 및 SEO 메타데이터</figcaption>
+    </figure>
+  </div>
+  <table>
+    <thead><tr><th>메뉴 / 탭 이름</th><th>주요 기능</th></tr></thead>
+    <tbody><tr><th style='width:24%;'>스토리 &amp; 이미지 빌드</th><td>15종 장르, 화풍(실사/PSA, 픽사3D, 수묵담채, 클레이ASMR, SF/판타지 등), 씬 수, 종횡비를 설정합니다. &#x27;추천 불러오기&#x27;, &#x27;제미나이 도움받기&#x27;, &#x27;Gemini AI로 생성&#x27;, &#x27;프롬프트 미리보기&#x27;, &#x27;제미나이에서 가져오기&#x27;로 기획안을 완성한 뒤 &#x27;5단계 자동화(AutoFlow)로 바로 보내기&#x27;로 넘깁니다.</td></tr>
+<tr><th style='width:24%;'>5단계 자동화 (AutoFlow)</th><td>Step 1 파싱(&#x27;파싱 시작&#x27; 또는 수동 입력 모드) → Step 2 캐릭터 레퍼런스(&#x27;레퍼런스 생성&#x27;) → Step 3 장면 이미지(&#x27;Flow 자산 스캔&#x27;, &#x27;AI 프롬프트 향상&#x27;, &#x27;Flow 탭으로 이동&#x27;) → Step 4 Grok 영상 클립 일괄 생성(4초/8초/10초) → Step 5 유튜브 썸네일·SEO 배포 패키지 순서로 진행합니다.</td></tr>
+<tr><th style='width:24%;'>설정 및 가이드</th><td>다크/라이트 테마 전환, 간편/전문가 모드, 계정 보호 속도 가이드, 선택형 API 키, 원격 셀렉터 동기화, 진단 리포트 복사를 제공합니다.</td></tr></tbody>
+  </table>
+
+  <h2 class="sec-title"><span class="sec-num">04</span>단계별 실전 사용법</h2>
+  <div class="flow-bar">워크플로 요약: Step 1 파싱 → Step 2 캐릭터 → Step 3 Flow 장면 이미지 → Step 4 Grok 영상 → Step 5 유튜브 배포 킷</div>
+  <div class="step-item"><strong>1단계 · 기획안 작성 (스토리 &amp; 이미지 빌드)</strong><p>장르, 분위기, 화풍, 장면 수, 화면비(숏폼 9:16 / 유튜브 16:9)를 고르고 주제를 입력합니다. 필요하면 PDF/TXT 자료를 첨부한 뒤 &#x27;Gemini AI로 생성&#x27;을 실행해 마스터 기획안을 완성합니다.</p></div>
+<div class="step-item"><strong>2단계 · Step 1 [파싱]</strong><p>&#x27;5단계 자동화(AutoFlow)로 바로 보내기&#x27;를 누르고 &#x27;파싱 시작&#x27;을 실행해 캐릭터, 장면 프롬프트, 비디오 프롬프트, 썸네일 정보를 자동 분리합니다. 이상이 없으면 &#x27;확인 → Step 2&#x27;를 누릅니다.</p></div>
+<div class="step-item"><strong>3단계 · Step 2 [캐릭터 레퍼런스]</strong><p>&#x27;레퍼런스 생성&#x27;을 실행해 이후 장면에서 인물이 달라지지 않도록 기준 이미지를 만듭니다. 진행 중 중단이 필요하면 &#x27;중지&#x27;, 이미 이미지가 있다면 &#x27;건너뛰기&#x27;를 사용합니다.</p></div>
+<div class="step-item"><strong>4단계 · Step 3 [장면 이미지 · Google Flow]</strong><p>상단 &#x27;Flow 탭으로 이동&#x27;으로 Google Flow를 연 뒤 순차적으로 장면 이미지를 생성·확인합니다. 프롬프트 보강이 필요하면 &#x27;AI 프롬프트 향상&#x27;을 활용합니다.</p></div>
+<div class="step-item"><strong>5단계 · Step 4 [영상 생성 · Grok] &amp; Step 5 [배포 패키지]</strong><p>Grok 연동으로 씬별 4초/8초/10초 비디오 클립을 생성·저장한 뒤, 마지막으로 유튜브 16:9 썸네일과 SEO 제목 3종·설명란·해시태그를 복사해 업로드를 준비합니다.</p></div>
+
+  <h2 class="sec-title"><span class="sec-num">05</span>다른 Forge 확장과의 연계 팁</h2>
+  <div class="box">
+    <ul class="clean-list"><li>PageForge 편집기의 &#x27;StoryForge 영상 스튜디오로 전송&#x27; 버튼으로 홍보 콘텐츠를 바로 영상 시나리오 파이프라인으로 넘길 수 있습니다.</li>
+<li>NoteForge의 조사·요약 보고서를 PDF/TXT로 저장해 StoryForge에 첨부하면 근거 기반 정보형 영상 대본이 완성됩니다.</li>
+<li>완성된 썸네일 문구·장면 이미지는 Canva SD Lite나 Miricanvas SD에서 카드뉴스 재활용 소재로 쓸 수 있습니다.</li></ul>
+  </div>
+  <div class="callout">StoryForge는 사용자 브라우저 탭에서 안정적인 자동 입력을 수행하기 위해 Chrome debugger 권한을 사용하며, 이는 Google Flow·Grok 등 사용자의 명시적 작업 탭에서만 동작합니다. 외부 서버로 계정이나 콘텐츠를 수집하지 않으며, 안정적 이용을 위해 내장 계정 보호 속도 가이드를 권장합니다.</div>
+
+  
+
+  <div class="doc-footer">
+    <span>Forge Suite 공식 사용설명서 · StoryForge v4.0.3</span>
+    <span>기준일: 2026-12-28 · seoungdo@gmail.com</span>
+  </div>
+</section>
+
+
+<section class="sheet page-break" id="manual-pageforge" style="--accent:#e11d48;--accent-soft:#fff1f2;" data-searchable="PageForge 페이지포지 하나의 자료로 상세페이지·블로그·인스타·유튜브·배너 7대 채널을 완성하는 OSMU 스튜디오">
+  <div class="prod-head">
+    <img class="prod-icon" src="../assets/icons/pageforge.png" alt="PageForge icon">
+    <div class="prod-head-main">
+      <div class="prod-kicker">USER MANUAL 05 · 상세페이지 · 멀티채널 마케팅</div>
+      <h2>PageForge 사용설명서</h2>
+      <p class="prod-tagline">하나의 자료로 상세페이지·블로그·인스타·유튜브·배너 7대 채널을 완성하는 OSMU 스튜디오</p>
+    </div>
+    <div class="prod-badges">
+      <span class="pill pill-ver">v0.2.0</span>
+      <span class="pill pill-warn">웹스토어 심사 중 (ID: dcdfhhiphncbogbnbmlphjcmmicgmje)</span>
+    </div>
+  </div>
+
+  <h2 class="sec-title"><span class="sec-num">01</span>제품 개요 및 핵심 장점</h2>
+  <p style="margin:0 0 10px;font-size:13px;color:var(--ink-2);">PageForge(페이지포지)는 웹페이지에서 홍보 대상을 추출하거나 보고서·사진 파일을 올리면 상세페이지, 네이버 블로그 서식, 인스타그램 카드뉴스, 스레드 타래글, 유튜브 썸네일·설명란, 모달 팝업(800×600) 및 가로 띠배너(1200×450)까지 한 번에 제작하는 원소스 멀티유즈(OSMU) 스튜디오입니다. 제작 결과의 과장·허위 위험 표현을 자동 점검하는 표시·광고법 검증기도 함께 제공합니다.</p>
+  <div class="grid-2">
+    <div class="box accent-box">
+      <h4>핵심 장점</h4>
+      <ul class="clean-list"><li>쇼핑몰·블로그·일반 웹페이지 자동 추출 및 Word/PDF/사진 직접 업로드</li>
+<li>편집기 3대 워크플로: AI 직접제작 / 3단계 맞춤제작 / 완성형 템플릿</li>
+<li>6종 컬러 테마(스카이 블루, 프레시 민트, 웜 골드크림, 로열 네이비, 트렌디 퍼플, 선셋 코랄)</li>
+<li>7대 채널 올인원 마스터 번들 ZIP 일괄 패키징 + 팝업(800×600)·띠배너(1200×450)</li>
+<li>규칙 기반 표시·광고 과장/허위 표현 자동 검증 및 되돌리기/다시 하기 지원</li></ul>
+    </div>
+    <div class="box">
+      <h4>기본 정보</h4>
+      <ul class="clean-list">
+        <li><strong>스토어 이름:</strong> 페이지포지 - AI 상세페이지 스튜디오</li>
+        <li><strong>브랜드 / 버전:</strong> 페이지포지 · v0.2.0</li>
+        <li><strong>주 AI 엔진:</strong> 구독 Gemini 웹 탭 + Chrome 내장 AI 보조 (선택형 API 키)</li>
+        <li><strong>추천 대상:</strong> 셀러, 마케터, 소상공인, 기관 홍보 담당자, 1인 크리에이터</li>
+        <li><strong>개인정보처리방침:</strong> <a href="https://kang-sd.github.io/forge-suite/privacy/pageforge.html">열기 →</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec-title"><span class="sec-num">02</span>설치 및 최초 60초 시작</h2>
+  <div class="grid-2">
+    <div class="box">
+      <h4>설치 방법</h4>
+      <ul class="clean-list">
+        <li>현재 웹스토어 심사 중입니다. 승인 전에는 <code>chrome://extensions</code> → 개발자 모드 → 압축해제된 확장 프로그램 로드로 사용할 수 있습니다.</li>
+        <li>설치 후 우측 상단 퍼즐 아이콘에서 <strong>PageForge</strong>을 고정(Pin)해 두면 편리합니다.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>AI 엔진 준비 &amp; 빠른 시작</h4>
+      <ul class="clean-list">
+        <li>기본값은 구독 웹 탭 연동입니다. Chrome에서 Gemini 또는 NotebookLM에 로그인해 두세요.</li>
+        <li>첫 실행 시 <strong>간편 모드</strong>와 <strong>60초 빠른 시작 · 10초 예시 체험</strong>으로 흐름을 바로 익힐 수 있습니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec-title"><span class="sec-num">03</span>화면 구성 안내 (실제 UI 기준)</h2>
+  <div class="shot-grid-3">
+    <figure class="shot">
+      <img src="../assets/docs/pageforge/01.jpg" alt="상세페이지 통합 편집기 — AI 직접제작 모드">
+      <figcaption>상세페이지 통합 편집기 — AI 직접제작 모드</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="../assets/docs/pageforge/02.jpg" alt="사이드패널 자료 수집 — 웹페이지 추출 &amp; 직접 입력">
+      <figcaption>사이드패널 자료 수집 — 웹페이지 추출 &amp; 직접 입력</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="../assets/docs/pageforge/03.jpg" alt="3단계 맞춤제작 워크플로 — 폼 설계 · 문구 주입">
+      <figcaption>3단계 맞춤제작 워크플로 — 폼 설계 · 문구 주입</figcaption>
+    </figure>
+  </div>
+  <table>
+    <thead><tr><th>메뉴 / 탭 이름</th><th>주요 기능</th></tr></thead>
+    <tbody><tr><th style='width:24%;'>사이드패널 · ① 홍보 대상 가져오기</th><td>&#x27;웹페이지 추출&#x27;(현재 탭에서 추출) 또는 &#x27;직접 입력 / 보고서&#x27; 탭에서 자료를 입력합니다. &#x27;파일에서 사진 추가&#x27;, &#x27;파일 올리기&#x27;, &#x27;진단 JSON 저장&#x27;, &#x27;내용 초기화&#x27;를 지원합니다.</td></tr>
+<tr><th style='width:24%;'>사이드패널 · ② 상세페이지 &amp; 콘텐츠 만들기</th><td>&#x27;상세페이지 편집기 열기&#x27; 버튼으로 넓은 전용 편집기 탭(editor.html)을 실행합니다. 하단 &#x27;③ AI 엔진 상태&#x27;와 &#x27;설정&#x27;에서 엔진 점검과 API 키 저장을 할 수 있습니다.</td></tr>
+<tr><th style='width:24%;'>편집기 · AI 직접제작</th><td>AI가 기획·글·디자인을 한 번에 구성합니다. &#x27;AI가 만들기&#x27;, &#x27;기존 방식으로 만들기&#x27;, &#x27;되돌리기/다시 하기&#x27;, &#x27;이 요청으로 다시 만들기&#x27;, &#x27;지금 화면 AI 검수&#x27;와 &#x27;과장·허위 표현 검사&#x27; 패널을 제공합니다.</td></tr>
+<tr><th style='width:24%;'>편집기 · 3단계 맞춤제작</th><td>1단계 폼 설계(&#x27;내장 AI 빠른 설계&#x27;, &#x27;제미나이 Pro 심층 기획&#x27;, &#x27;제미나이 탭 폼 즉시 가져오기&#x27;, JSON 붙여넣기) → 2단계 문구 채우기 → 3단계 패키징(&#x27;올인원 ZIP 다운로드&#x27;, &#x27;미리캔버스 슬라이드로 전송&#x27;, &#x27;StoryForge 영상 스튜디오로 전송&#x27;) 순으로 세밀하게 제작합니다.</td></tr>
+<tr><th style='width:24%;'>편집기 · 완성형 템플릿 &amp; 배너 스튜디오</th><td>검증된 레이아웃 템플릿에 내용만 교체하거나 6종 컬러 테마로 팝업 모달(800×600)·가로 띠배너(1200×450)를 즉시 다운로드합니다. &#x27;제미나이 슬로건 추천&#x27;과 &#x27;Gemini 동영상 생성&#x27; 보조 버튼도 지원합니다.</td></tr></tbody>
+  </table>
+
+  <h2 class="sec-title"><span class="sec-num">04</span>단계별 실전 사용법</h2>
+  <div class="flow-bar">워크플로 요약: 대상 자료 추출 → 3대 워크플로 편집기 제작 → 표시광고법 검증 → 7대 채널 ZIP 패키징</div>
+  <div class="step-item"><strong>1단계 · 홍보 대상 자료 가져오기</strong><p>사이드패널의 &#x27;① 홍보 대상 가져오기&#x27;에서 대상 웹페이지를 열고 &#x27;현재 탭에서 추출&#x27;을 누르거나, &#x27;직접 입력 / 보고서&#x27;에서 파일 올리기 및 사진 추가를 수행합니다.</p></div>
+<div class="step-item"><strong>2단계 · 전용 편집기 열기</strong><p>&#x27;상세페이지 편집기 열기&#x27; 버튼을 클릭해 새 탭으로 넓은 작업 공간을 엽니다.</p></div>
+<div class="step-item"><strong>3단계 · 3대 워크플로 중 선택 제작</strong><p>빠른 완성이 필요하면 &#x27;AI 직접제작&#x27;, 구조·문구를 단계별로 통제하려면 &#x27;3단계 맞춤제작&#x27;(폼 확정 → 문구 확정 → 패키징), 정형 레이아웃은 &#x27;완성형 템플릿&#x27;을 선택합니다.</p></div>
+<div class="step-item"><strong>4단계 · 테마 적용 및 광고 표현 검증</strong><p>6종 테마 중 브랜드에 맞는 색상을 적용하고, &#x27;과장·허위 표현 검사&#x27; 및 &#x27;지금 화면 AI 검수&#x27;로 위험 문구와 오탈자를 확인합니다. 수정 전후는 &#x27;되돌리기/다시 하기&#x27;로 편하게 비교할 수 있습니다.</p></div>
+<div class="step-item"><strong>5단계 · 올인원 ZIP 다운로드 및 채널 연동</strong><p>&#x27;올인원 ZIP 다운로드&#x27;로 7대 채널 에셋을 한 번에 저장하거나, &#x27;팝업 모달 (800×600)&#x27; / &#x27;가로 띠배너 (1200×450)&#x27;를 개별 내려받습니다. 추가 슬라이드나 영상이 필요하면 하단 연계 버튼으로 미리캔버스·StoryForge로 전송합니다.</p></div>
+
+  <h2 class="sec-title"><span class="sec-num">05</span>다른 Forge 확장과의 연계 팁</h2>
+  <div class="box">
+    <ul class="clean-list"><li>&#x27;미리캔버스 슬라이드로 전송&#x27;으로 PageForge 결과물을 Miricanvas SD 슬라이드 작업으로 바로 이어갈 수 있습니다.</li>
+<li>&#x27;StoryForge 영상 스튜디오로 전송&#x27;으로 상세페이지 메시지를 숏폼·유튜브 홍보 영상 시나리오로 즉시 전환할 수 있습니다.</li>
+<li>상세페이지 초안을 모아 BookForge에 넣으면 제품·브랜드 소개 전자책(PDF/EPUB)까지 완성할 수 있습니다.</li></ul>
+  </div>
+  <div class="callout">PageForge는 웹스토어에 등록된 &#x27;페이지포지 - AI 상세페이지 스튜디오&#x27;(ID: dcdfhhiphncbogbnbmlphjcmmicgmje)로 심사 중이며, 심사 완료 후 공식 포털에서 바로 설치 링크가 활성화됩니다.</div>
+
+  
+
+  <div class="doc-footer">
+    <span>Forge Suite 공식 사용설명서 · PageForge v0.2.0</span>
+    <span>기준일: 2026-12-28 · seoungdo@gmail.com</span>
+  </div>
+</section>
+
+
+<section class="sheet page-break" id="manual-bookforge" style="--accent:#d97706;--accent-soft:#fffbeb;" data-searchable="BookForge 북포지 자료 정리부터 목차·집필·6종 테마 EPUB/PDF/플립북 조판·목업까지 전자책 올인원">
+  <div class="prod-head">
+    <img class="prod-icon" src="../assets/icons/bookforge.png" alt="BookForge icon">
+    <div class="prod-head-main">
+      <div class="prod-kicker">USER MANUAL 06 · 전자책 기획 · 조판 · 출판</div>
+      <h2>BookForge 사용설명서</h2>
+      <p class="prod-tagline">자료 정리부터 목차·집필·6종 테마 EPUB/PDF/플립북 조판·목업까지 전자책 올인원</p>
+    </div>
+    <div class="prod-badges">
+      <span class="pill pill-ver">v0.1.1</span>
+      <span class="pill pill-warn">웹스토어 심사 중 (ID: oddpnobphjeodlcjbmldndglmhdimgji)</span>
+    </div>
+  </div>
+
+  <h2 class="sec-title"><span class="sec-num">01</span>제품 개요 및 핵심 장점</h2>
+  <p style="margin:0 0 10px;font-size:13px;color:var(--ink-2);">BookForge(북포지)는 크롬 사이드패널 안에서 전자책 제작 전 과정을 원스톱으로 끝내는 출판 스튜디오입니다. 웹페이지 본문·로컬 문서·YouTube 자막을 모아 팩트 자료로 정리하고, 8대 유형별 맞춤 기획과 6단계 목차 설계, 챕터별 AI 집필·이미지 삽입, 실제 6종 북 디자인 테마 실시간 조판, EPUB 3.0·PDF·3D 플립북 내보내기, 출판 전 검수(북 닥터)와 2D 표지·3D 목업 제작까지 지원합니다.</p>
+  <div class="grid-2">
+    <div class="box accent-box">
+      <h4>핵심 장점</h4>
+      <ul class="clean-list"><li>로컬 문서(PDF/DOCX/TXT/MD/JSON/HTML), 현재 웹 탭 본문, YouTube 자막 일괄 수집</li>
+<li>8대 전자책 유형별 맞춤 기획, 독자 페르소나·킬러 타이틀 제안, 6단계 팩트 목차 생성</li>
+<li>챕터별 AI 집필·교정, 내 이미지 파일·Ctrl+V 캡처 붙여넣기·Gemini 자동 이미지 삽입</li>
+<li>6종 북 디자인 테마와 판형(A4/A5/모바일) 실시간 조판 미리보기</li>
+<li>표준 EPUB 3.0(내장 리더 포함), 보안 워터마크 PDF, 단일 파일 3D HTML 플립북, 오디오북 대본 출력</li>
+<li>북 닥터 출판 전 검수, 5대 플랫폼 프리플라이트 점검, 2D 표지·3D 입체 목업·판매 상세페이지 원고</li></ul>
+    </div>
+    <div class="box">
+      <h4>기본 정보</h4>
+      <ul class="clean-list">
+        <li><strong>스토어 이름:</strong> BookForge - 전자책 제작 스튜디오</li>
+        <li><strong>브랜드 / 버전:</strong> 북포지 · v0.1.1</li>
+        <li><strong>주 AI 엔진:</strong> 하이브리드 AI (간단 작업: Chrome 내장 AI / 심층 집필: 구독 Gemini 웹 탭)</li>
+        <li><strong>추천 대상:</strong> 전자책 저자, 강사, 전문가, 크리에이터, 지식 창업자</li>
+        <li><strong>개인정보처리방침:</strong> <a href="https://kang-sd.github.io/forge-suite/privacy/bookforge.html">열기 →</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec-title"><span class="sec-num">02</span>설치 및 최초 60초 시작</h2>
+  <div class="grid-2">
+    <div class="box">
+      <h4>설치 방법</h4>
+      <ul class="clean-list">
+        <li>현재 웹스토어 심사 중입니다. 승인 전에는 <code>chrome://extensions</code> → 개발자 모드 → 압축해제된 확장 프로그램 로드로 사용할 수 있습니다.</li>
+        <li>설치 후 우측 상단 퍼즐 아이콘에서 <strong>BookForge</strong>을 고정(Pin)해 두면 편리합니다.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>AI 엔진 준비 &amp; 빠른 시작</h4>
+      <ul class="clean-list">
+        <li>기본값은 구독 웹 탭 연동입니다. Chrome에서 Gemini 또는 NotebookLM에 로그인해 두세요.</li>
+        <li>첫 실행 시 <strong>간편 모드</strong>와 <strong>60초 빠른 시작 · 10초 예시 체험</strong>으로 흐름을 바로 익힐 수 있습니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec-title"><span class="sec-num">03</span>화면 구성 안내 (실제 UI 기준)</h2>
+  <div class="shot-grid-3">
+    <figure class="shot">
+      <img src="../assets/docs/bookforge/01.jpg" alt="전자책 기획·목차 &amp; 원고·이미지 집필 스튜디오">
+      <figcaption>전자책 기획·목차 &amp; 원고·이미지 집필 스튜디오</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="../assets/docs/bookforge/02.jpg" alt="6종 테마 조판 &amp; EPUB·PDF·플립북 다운로드">
+      <figcaption>6종 테마 조판 &amp; EPUB·PDF·플립북 다운로드</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="../assets/docs/bookforge/03.jpg" alt="산출물 실기 뷰어 — 3D HTML 인터랙티브 플립북">
+      <figcaption>산출물 실기 뷰어 — 3D HTML 인터랙티브 플립북</figcaption>
+    </figure>
+  </div>
+  <table>
+    <thead><tr><th>메뉴 / 탭 이름</th><th>주요 기능</th></tr></thead>
+    <tbody><tr><th style='width:24%;'>1단계 · 기획/목차</th><td>8대 전자책 유형 선택, &#x27;유튜브 자막·링크 추출&#x27;, &#x27;내 문서 파일 업로드&#x27;, &#x27;현재 탭 내용 가져오기&#x27;로 자료를 모읍니다. &#x27;자료 기반 주제 자동 추출&#x27;, &#x27;AI 독자 페르소나 &amp; 킬러 타이틀 도출&#x27;, &#x27;6단계 팩트 목차 자동 생성&#x27;으로 책의 뼈대를 완성합니다.</td></tr>
+<tr><th style='width:24%;'>2단계 · 원고/이미지</th><td>&#x27;전체 챕터 자동 집필&#x27; 또는 &#x27;선택 챕터 집필&#x27;, &#x27;원클릭 전문 교정&#x27;, &#x27;이전 장/다음 장&#x27; 탐색을 지원합니다. &#x27;내 이미지 파일 삽입&#x27;, Ctrl+V 캡처 붙여넣기, &#x27;AI 이미지 프롬프트&#x27;, &#x27;제미나이 자동생성 &amp; 본문 자동삽입&#x27;을 제공합니다.</td></tr>
+<tr><th style='width:24%;'>3단계 · 테마/조판</th><td>6종 북 디자인 테마와 판형(A4/A5/모바일)을 전환하며 &#x27;현재 챕터&#x27; 또는 &#x27;전체 책&#x27; 조판 결과를 실시간으로 미리 확인합니다.</td></tr>
+<tr><th style='width:24%;'>4단계 · 다운로드</th><td>&#x27;표준 EPUB 3.0 다운로드&#x27;, &#x27;내장 EPUB 리더로 열기&#x27;, &#x27;PC의 .epub 파일 열기&#x27;, &#x27;3D HTML 플립북 생성 (단일 파일 웹 뷰어)&#x27;, PDF 출력, 오디오북 대본, 북 닥터 출판 전 검수를 실행합니다.</td></tr>
+<tr><th style='width:24%;'>5단계 · 3D목업/판매</th><td>2D 표지 스튜디오, 3D 입체 목업 렌더링, 판매용 썸네일, 7단계 상세페이지 원고, 유통 메타데이터 및 마케팅 문구, 5대 플랫폼 프리플라이트 점검을 지원합니다.</td></tr></tbody>
+  </table>
+
+  <h2 class="sec-title"><span class="sec-num">04</span>단계별 실전 사용법</h2>
+  <div class="flow-bar">워크플로 요약: 1단계 기획/목차 → 2단계 원고/이미지 → 3단계 테마/조판 → 4단계 다운로드 → 5단계 3D목업/판매</div>
+  <div class="step-item"><strong>1단계 · 참고 자료 수집 및 목차 설계</strong><p>1단계 탭에서 전자책 유형을 고르고, &#x27;내 문서 파일 업로드&#x27;·&#x27;현재 탭 내용 가져오기&#x27;·&#x27;유튜브 자막·링크 추출&#x27;로 팩트 자료를 채웁니다. 이어서 &#x27;자료 기반 주제 자동 추출&#x27; → &#x27;AI 독자 페르소나 &amp; 킬러 타이틀 도출&#x27; → &#x27;6단계 팩트 목차 자동 생성&#x27; 순서로 목차를 확정합니다.</p></div>
+<div class="step-item"><strong>2단계 · 챕터 집필 및 시각 자료 삽입</strong><p>2단계 탭에서 &#x27;전체 챕터 자동 집필&#x27; 또는 각 챕터별 &#x27;선택 챕터 집필&#x27;로 본문을 작성하고 &#x27;원클릭 전문 교정&#x27;으로 문장을 다듬습니다. 필요한 삽화는 파일 삽입, Ctrl+V 캡처 붙여넣기, 또는 &#x27;제미나이 자동생성 &amp; 본문 자동삽입&#x27;으로 추가합니다.</p></div>
+<div class="step-item"><strong>3단계 · 6종 테마 및 판형 미리보기</strong><p>3단계 탭에서 책 성격에 맞는 6종 디자인 테마와 판형(A4/A5/모바일)을 선택해 &#x27;현재 챕터&#x27; 및 &#x27;전체 책&#x27; 레이아웃을 실시간으로 점검합니다.</p></div>
+<div class="step-item"><strong>4단계 · 출판 전 검수 및 파일 내보내기</strong><p>4단계 탭에서 북 닥터 검수를 돌려 누락·구성을 확인한 뒤, &#x27;표준 EPUB 3.0 다운로드&#x27;, PDF 출력, 또는 &#x27;3D HTML 플립북 생성&#x27;으로 결과물을 저장합니다. 저장된 EPUB은 &#x27;내장 EPUB 리더로 열기&#x27;로 즉시 검수할 수 있습니다.</p></div>
+<div class="step-item"><strong>5단계 · 표지·목업 및 판매 준비</strong><p>5단계 탭에서 2D 표지와 3D 입체 목업을 렌더링해 PNG로 저장하고, 상세페이지 원고·유통 메타데이터·5대 플랫폼 프리플라이트 점검을 마친 뒤 출판을 진행합니다.</p></div>
+
+  <h2 class="sec-title"><span class="sec-num">05</span>다른 Forge 확장과의 연계 팁</h2>
+  <div class="box">
+    <ul class="clean-list"><li>NoteForge에서 구조화한 연구 노트와 보고서를 BookForge 1단계 자료로 투입하면 전문 전자책 집필 속도가 몇 배 빨라집니다.</li>
+<li>BookForge 5단계에서 만든 전자책 표지·목업을 PageForge에 넘기면 블로그·인스타·배너 홍보 패키지로 즉시 확장할 수 있습니다.</li>
+<li>출간 예고 숏폼 영상은 StoryForge 5단계 자동화 파이프라인으로 손쉽게 제작할 수 있습니다.</li></ul>
+  </div>
+  <div class="callout">v0.1.1은 Chrome 웹스토어 키워드 스팸(Yellow Argon) 기준에 맞춰 메타데이터를 자연어 중심으로 정비한 최신 제출 버전입니다(ID: oddpnobphjeodlcjbmldndglmhdimgji). 심사 완료 후 공식 포털에서 바로 설치 링크가 활성화됩니다.</div>
+
+  
+
+  <div class="doc-footer">
+    <span>Forge Suite 공식 사용설명서 · BookForge v0.1.1</span>
+    <span>기준일: 2026-12-28 · seoungdo@gmail.com</span>
+  </div>
+</section>
+
+  </main>
+</div>
+
+
+<script>
+(function () {
+  var input = document.getElementById('manual-search');
+  if (!input) return;
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    var sections = document.querySelectorAll('[data-searchable]');
+    sections.forEach(function (sec) {
+      if (!q) {
+        sec.classList.remove('hidden-by-search');
+        return;
+      }
+      var hay = (sec.getAttribute('data-searchable') + ' ' + sec.textContent).toLowerCase();
+      if (hay.indexOf(q) >= 0) sec.classList.remove('hidden-by-search');
+      else sec.classList.add('hidden-by-search');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
