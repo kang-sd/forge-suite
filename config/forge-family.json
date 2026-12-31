@@ -1,10 +1,12 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-25",
+  "updated": "2026-12-31",
   "urls": {
     "canva": "https://chromewebstore.google.com/detail/canva-sd-lite/jphbigfnkgommhpidkhipoehoibdefid",
     "miricanvas": "https://chromewebstore.google.com/detail/miricanvas-sd/faacpoljjbalmiennhdjpgakikacikbb",
     "noteforge": "https://chromewebstore.google.com/detail/bkenfeglbiaglpjgdmoccjgeihbpknhd",
-    "storyforge": "https://chromewebstore.google.com/detail/storyforge/kkikfhoedfghipnklamfkjchlphmkafn"
+    "storyforge": "https://chromewebstore.google.com/detail/storyforge/kkikfhoedfghipnklamfkjchlphmkafn",
+    "pageforge": "https://chromewebstore.google.com/detail/deoflheiphncbogbnbmlphjemmlcgmje",
+    "bookforge": "https://chromewebstore.google.com/detail/oddpnobphjeodlcjbmldndglmhdimgji"
   }
 }
